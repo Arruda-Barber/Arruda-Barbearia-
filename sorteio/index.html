@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010"><meta name="description" content="Sorteador gratuito de participantes do Instagram.">
+<title>Sorteio Fácil — Instagram</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0b0d;--panel:#151519;--line:#292930;--muted:#a4a4ad;--gold:#e6bd65;--white:#f7f5ef}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#34302a 0,transparent 45%),var(--bg);color:var(--white);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(760px,calc(100% - 28px));margin:38px auto 60px}.brand{text-align:center;margin-bottom:26px}.mark{display:inline-grid;place-items:center;width:58px;height:58px;border:1px solid #806b3d;border-radius:18px;color:var(--gold);font-size:28px;margin-bottom:10px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:3px;font-weight:800}.brand h1{font-size:clamp(30px,7vw,46px);line-height:1.05;margin:6px 0}.brand p{color:var(--muted);margin:8px 0}
+.panel{background:linear-gradient(145deg,#19191e,#111114);border:1px solid var(--line);border-radius:20px;padding:22px;margin:15px 0;box-shadow:0 15px 40px #0003}.step{font-size:12px;color:var(--gold);font-weight:800;letter-spacing:1.5px}.panel h2{font-size:19px;margin:4px 0 12px}textarea{width:100%;min-height:190px;resize:vertical;background:#0d0d10;color:white;border:1px solid #34343c;border-radius:12px;padding:14px;font:14px/1.6 ui-monospace,monospace;outline:none}textarea:focus,input:focus,select:focus{border-color:var(--gold)}.hint,.muted{color:var(--muted);font-size:13px}.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.file{display:inline-flex;align-items:center;gap:8px;background:#24242b;border:1px solid #3a3a43;padding:10px 14px;border-radius:10px;font-size:13px;cursor:pointer}input[type=file]{display:none}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}.stat{background:#202026;border-radius:10px;padding:9px 12px;font-size:13px;color:var(--muted)}.stat b{color:white}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;background:#0d0d10;color:white;border:1px solid #34343c;border-radius:10px;padding:12px;font:inherit}.check{display:flex;gap:9px;align-items:center;font-size:14px;color:#ddd;margin-top:13px}.check input{accent-color:var(--gold);width:17px;height:17px}.primary{width:100%;border:0;border-radius:12px;padding:16px;background:linear-gradient(100deg,#f0d18a,#c49a48);color:#17130b;font-weight:900;font-size:16px;letter-spacing:.5px;cursor:pointer;margin-top:17px}.primary:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#24242b;color:white;border:1px solid #3a3a43;border-radius:10px;padding:10px 14px;cursor:pointer}.result{display:none;text-align:center}.result.show{display:block}.winner{background:#202026;border:1px solid #50442b;border-radius:14px;padding:15px;margin:10px 0}.place{color:var(--gold);font-size:12px;letter-spacing:2px;font-weight:900}.name{font-size:clamp(21px,5vw,30px);font-weight:850;overflow-wrap:anywhere}.handle{color:var(--muted);font-size:14px}.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}.notice{font-size:12px;color:var(--muted);text-align:center;margin:22px auto;max-width:620px}.toast{min-height:20px;color:var(--gold);font-size:13px;margin-top:8px}@media(max-width:520px){main{margin-top:24px}.panel{padding:17px}.options{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header class="brand"><div class="mark">✦</div><div class="eyebrow">GRÁTIS • SIMPLES • RÁPIDO</div><h1>SORTEIO FÁCIL</h1><p>Escolha os ganhadores do seu sorteio do Instagram.</p></header>
+<section class="panel"><div class="step">PASSO 01</div><h2>Adicione os participantes</h2><p class="hint">Cole abaixo os @usuários ou comentários. Coloque um participante por linha. Também aceita lista copiada dos comentários.</p>
+<textarea id="entries" placeholder="@participante1&#10;@participante2&#10;@participante3&#10;ou cole os comentários aqui..."></textarea>
+<div class="tools"><label class="file" for="upload">↑ Importar arquivo .TXT ou .CSV</label><input id="upload" type="file" accept=".txt,.csv,text/plain,text/csv"><button class="secondary" id="clear">Limpar lista</button></div>
+<div class="stats"><div class="stat">Participantes válidos: <b id="count">0</b></div><div class="stat">Duplicados: <b id="dupes">0</b></div></div><div class="toast" id="msg" aria-live="polite"></div>
+</section>
+<section class="panel"><div class="step">PASSO 02</div><h2>Configure seu sorteio</h2><div class="options">
+<div class="field"><label for="qty">Quantidade de ganhadores</label><select id="qty"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>10</option></select></div>
+<div class="field"><label for="title">Nome do sorteio (opcional)</label><input id="title" maxlength="60" placeholder="Ex.: Sorteio de Natal"></div>
+</div><label class="check"><input type="checkbox" id="unique" checked> Cada pessoa pode ganhar apenas uma vez</label>
+<button class="primary" id="draw" disabled>✦ REALIZAR SORTEIO</button>
+</section>
+<section class="panel result" id="result" aria-live="polite"><div class="step">RESULTADO OFICIAL DO SEU SORTEIO</div><h2 id="resultTitle">Seus ganhadores</h2><div id="winners"></div><div class="actions"><button class="secondary" id="copy">Copiar resultado</button><button class="secondary" id="save">Baixar comprovante (.txt)</button><button class="secondary" id="again">Sortear novamente</button></div><p class="hint" id="stamp"></p></section>
+<p class="notice">Ferramenta gratuita e independente. Não solicitamos sua senha do Instagram. Para usar, cole ou importe os participantes; este site não acessa automaticamente comentários do Instagram. Confira as regras e a elegibilidade dos ganhadores antes de anunciar.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);let winnersNow=[];
+function parse(){const raw=$('entries').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);const seen=new Set(),list=[];for(const line of raw){let item=line.replace(/^["']|["']$/g,'').trim();if(!item)continue;const key=item.toLocaleLowerCase('pt-BR');if(!seen.has(key)){seen.add(key);list.push(item)}}$('count').textContent=list.length;$('dupes').textContent=raw.length-list.length;$('draw').disabled=list.length<1;return list}
+$('entries').addEventListener('input',parse);
+$('upload').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const text=await f.text();$('entries').value=($('entries').value.trim()?$('entries').value.trim()+'\n':'')+text;parse();$('msg').textContent='Arquivo importado! Confira a lista antes de sortear.';e.target.value=''});
+$('clear').onclick=()=>{$('entries').value='';$('result').classList.remove('show');$('msg').textContent='Lista limpa.';parse()};
+function draw(){const list=parse();const n=Number($('qty').value);if(!list.length){$('msg').textContent='Adicione participantes primeiro.';return}if(n>list.length){$('msg').textContent='A quantidade de ganhadores é maior que a lista de participantes.';return}
+let pool=[...list],chosen=[];for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+if($('unique').checked)chosen=pool.slice(0,n);else{for(let i=0;i<n;i++)chosen.push(list[Math.floor(Math.random()*list.length)])}
+winnersNow=chosen;$('resultTitle').textContent=$('title').value.trim()||'Seus ganhadores';$('winners').innerHTML=chosen.map((name,i)=>'<div class="winner"><div class="place">'+(['🥇 1º LUGAR','🥈 2º LUGAR','🥉 3º LUGAR'][i]||('🏅 '+(i+1)+'º LUGAR'))+'</div><div class="name"></div></div>').join('');
+[...$('winners').querySelectorAll('.name')].forEach((el,i)=>el.textContent=chosen[i]);
+$('stamp').textContent='Sorteado em '+new Date().toLocaleString('pt-BR');$('result').classList.add('show');$('result').scrollIntoView({behavior:'smooth',block:'center'});$('msg').textContent='Sorteio realizado com sucesso.'}
+$('draw').onclick=draw;$('again').onclick=draw;
+function resultText(){return ($('title').value.trim()||'Resultado do sorteio')+'\n'+winnersNow.map((x,i)=>(i+1)+'º lugar: '+x).join('\n')+'\n'+$('stamp').textContent+'\nSorteio realizado no Sorteio Fácil.'}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(resultText());$('msg').textContent='Resultado copiado!'}catch{$('msg').textContent='Não foi possível copiar automaticamente neste navegador.'}};
+$('save').onclick=()=>{const blob=new Blob([resultText()],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='resultado-sorteio.txt';a.click();URL.revokeObjectURL(url)};
+parse();
+</script></body></html>
