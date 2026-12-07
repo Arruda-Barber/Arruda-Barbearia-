@@ -13,26 +13,26 @@ main{width:min(760px,calc(100% - 28px));margin:38px auto 60px}.brand{text-align:
 </head>
 <body><main>
 <header class="brand"><div class="mark">✦</div><div class="eyebrow">GRÁTIS • SIMPLES • RÁPIDO</div><h1>SORTEIO FÁCIL</h1><p>Escolha os ganhadores do seu sorteio do Instagram.</p></header>
-<section class="panel"><div class="step">PASSO 01</div><h2>Adicione os participantes</h2><p class="hint">Cole abaixo os @usuários ou comentários. Coloque um participante por linha. Também aceita lista copiada dos comentários.</p>
+<section class="panel"><div class="step">PASSO 01</div><h2>Cole o link da publicação</h2><p class="hint">Cole o endereço do post ou Reel do Instagram que está participando do sorteio.</p><div class="field"><input id="postLink" type="url" placeholder="https://www.instagram.com/p/..." autocomplete="url"></div><div class="tools"><button class="secondary" id="openPost" type="button">Abrir publicação no Instagram ↗</button></div><p class="hint" id="linkHelp">Depois de abrir a publicação, copie os comentários/nomes e cole na lista abaixo. O Instagram não libera a leitura automática dos comentários apenas pelo link.</p></section>\n<section class="panel"><div class="step">PASSO 02</div><h2>Adicione os participantes</h2><p class="hint">Cole os @usuários ou comentários, um por linha. Também aceita lista copiada dos comentários.</p>
 <textarea id="entries" placeholder="@participante1&#10;@participante2&#10;@participante3&#10;ou cole os comentários aqui..."></textarea>
 <div class="tools"><label class="file" for="upload">↑ Importar arquivo .TXT ou .CSV</label><input id="upload" type="file" accept=".txt,.csv,text/plain,text/csv"><button class="secondary" id="clear">Limpar lista</button></div>
 <div class="stats"><div class="stat">Participantes válidos: <b id="count">0</b></div><div class="stat">Duplicados: <b id="dupes">0</b></div></div><div class="toast" id="msg" aria-live="polite"></div>
 </section>
-<section class="panel"><div class="step">PASSO 02</div><h2>Configure seu sorteio</h2><div class="options">
+<section class="panel"><div class="step">PASSO 03</div><h2>Configure seu sorteio</h2><div class="options">
 <div class="field"><label for="qty">Quantidade de ganhadores</label><select id="qty"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>10</option></select></div>
 <div class="field"><label for="title">Nome do sorteio (opcional)</label><input id="title" maxlength="60" placeholder="Ex.: Sorteio de Natal"></div>
 </div><label class="check"><input type="checkbox" id="unique" checked> Cada pessoa pode ganhar apenas uma vez</label>
 <button class="primary" id="draw" disabled>✦ REALIZAR SORTEIO</button>
 </section>
 <section class="panel result" id="result" aria-live="polite"><div class="step">RESULTADO OFICIAL DO SEU SORTEIO</div><h2 id="resultTitle">Seus ganhadores</h2><div id="winners"></div><div class="actions"><button class="secondary" id="copy">Copiar resultado</button><button class="secondary" id="save">Baixar comprovante (.txt)</button><button class="secondary" id="again">Sortear novamente</button></div><p class="hint" id="stamp"></p></section>
-<p class="notice">Ferramenta gratuita e independente. Não solicitamos sua senha do Instagram. Para usar, cole ou importe os participantes; este site não acessa automaticamente comentários do Instagram. Confira as regras e a elegibilidade dos ganhadores antes de anunciar.</p>
+<p class="notice">Ferramenta gratuita da Arruda Barber. Não solicitamos sua senha do Instagram. O link identifica a publicação, mas os comentários precisam ser copiados/importados manualmente; não fingimos buscar participantes automaticamente. Confira as regras e a elegibilidade dos ganhadores antes de anunciar.</p>
 </main>
 <script>
 const $=id=>document.getElementById(id);let winnersNow=[];
 function parse(){const raw=$('entries').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);const seen=new Set(),list=[];for(const line of raw){let item=line.replace(/^["']|["']$/g,'').trim();if(!item)continue;const key=item.toLocaleLowerCase('pt-BR');if(!seen.has(key)){seen.add(key);list.push(item)}}$('count').textContent=list.length;$('dupes').textContent=raw.length-list.length;$('draw').disabled=list.length<1;return list}
 $('entries').addEventListener('input',parse);
 $('upload').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const text=await f.text();$('entries').value=($('entries').value.trim()?$('entries').value.trim()+'\n':'')+text;parse();$('msg').textContent='Arquivo importado! Confira a lista antes de sortear.';e.target.value=''});
-$('clear').onclick=()=>{$('entries').value='';$('result').classList.remove('show');$('msg').textContent='Lista limpa.';parse()};
+$('clear').onclick=()=>{$('entries').value='';$('result').classList.remove('show');$('msg').textContent='Lista limpa.';parse()};\n$('openPost').onclick=()=>{const raw=$('postLink').value.trim();try{const u=new URL(raw);if(!['instagram.com','www.instagram.com','m.instagram.com'].includes(u.hostname)||!/^\\/(p|reel|reels|tv)\\//.test(u.pathname)){throw new Error()}window.open(u.href,'_blank','noopener,noreferrer');$('linkHelp').textContent='Publicação aberta em outra aba. Copie os participantes dos comentários e cole na lista abaixo.'}catch{$('linkHelp').textContent='Cole um link válido de publicação, Reel ou vídeo do Instagram.'}};
 function draw(){const list=parse();const n=Number($('qty').value);if(!list.length){$('msg').textContent='Adicione participantes primeiro.';return}if(n>list.length){$('msg').textContent='A quantidade de ganhadores é maior que a lista de participantes.';return}
 let pool=[...list],chosen=[];for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
 if($('unique').checked)chosen=pool.slice(0,n);else{for(let i=0;i<n;i++)chosen.push(list[Math.floor(Math.random()*list.length)])}
