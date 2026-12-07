@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101010"><meta name="description" content="Sorteador gratuito de participantes do Instagram.">
-<title>Sorteio Fácil — Instagram</title>
+<title>Sorteador — Arruda Barber</title>
 <style>
 :root{color-scheme:dark;--bg:#0b0b0d;--panel:#151519;--line:#292930;--muted:#a4a4ad;--gold:#e6bd65;--white:#f7f5ef}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#34302a 0,transparent 45%),var(--bg);color:var(--white);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
@@ -12,7 +12,7 @@ main{width:min(760px,calc(100% - 28px));margin:38px auto 60px}.brand{text-align:
 </style>
 </head>
 <body><main>
-<header class="brand"><div class="mark">✦</div><div class="eyebrow">GRÁTIS • SIMPLES • RÁPIDO</div><h1>SORTEIO FÁCIL</h1><p>Escolha os ganhadores do seu sorteio do Instagram.</p></header>
+<header class="brand"><div class="mark">✦</div><div class="eyebrow">ARRUDA BARBER</div><h1>SORTEADOR</h1><p>Escolha os ganhadores do seu sorteio do Instagram.</p></header>
 <section class="panel"><div class="step">PASSO 01</div><h2>Cole o link da publicação</h2><p class="hint">Cole o endereço do post ou Reel do Instagram que está participando do sorteio.</p><div class="field"><input id="postLink" type="url" placeholder="https://www.instagram.com/p/..." autocomplete="url"></div><div class="tools"><button class="secondary" id="openPost" type="button">Abrir publicação no Instagram ↗</button></div><p class="hint" id="linkHelp">Depois de abrir a publicação, copie os comentários/nomes e cole na lista abaixo. O Instagram não libera a leitura automática dos comentários apenas pelo link.</p></section>\n<section class="panel"><div class="step">PASSO 02</div><h2>Adicione os participantes</h2><p class="hint">Cole os @usuários ou comentários, um por linha. Também aceita lista copiada dos comentários.</p>
 <textarea id="entries" placeholder="@participante1&#10;@participante2&#10;@participante3&#10;ou cole os comentários aqui..."></textarea>
 <div class="tools"><label class="file" for="upload">↑ Importar arquivo .TXT ou .CSV</label><input id="upload" type="file" accept=".txt,.csv,text/plain,text/csv"><button class="secondary" id="clear">Limpar lista</button></div>
@@ -25,7 +25,7 @@ main{width:min(760px,calc(100% - 28px));margin:38px auto 60px}.brand{text-align:
 <button class="primary" id="draw" disabled>✦ REALIZAR SORTEIO</button>
 </section>
 <section class="panel result" id="result" aria-live="polite"><div class="step">RESULTADO OFICIAL DO SEU SORTEIO</div><h2 id="resultTitle">Seus ganhadores</h2><div id="winners"></div><div class="actions"><button class="secondary" id="copy">Copiar resultado</button><button class="secondary" id="save">Baixar comprovante (.txt)</button><button class="secondary" id="again">Sortear novamente</button></div><p class="hint" id="stamp"></p></section>
-<p class="notice">Ferramenta gratuita da Arruda Barber. Não solicitamos sua senha do Instagram. O link identifica a publicação, mas os comentários precisam ser copiados/importados manualmente; não fingimos buscar participantes automaticamente. Confira as regras e a elegibilidade dos ganhadores antes de anunciar.</p>
+<p class="notice">Sorteador Arruda Barber. A leitura automática depende da autorização oficial do Instagram/Meta. Este site não coleta comentários por scraping e nunca pede sua senha. Confira as regras e a elegibilidade dos ganhadores antes de anunciar.</p>
 </main>
 <script>
 const $=id=>document.getElementById(id);let winnersNow=[];
