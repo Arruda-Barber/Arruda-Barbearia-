@@ -7,3 +7,12 @@
 @media(max-width:700px){.sidebar{position:static;width:auto;height:auto;padding:13px 15px}.side-brand{padding:0 4px 12px}.sidebar nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.nav{padding:10px 3px;text-align:center;font-size:10px}.nav span{display:block;width:auto;font-size:17px;margin-bottom:3px}.side-footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px}.logout{padding:0}.main{margin:0}.topbar{height:auto;padding:18px 17px}.topbar h1{font-size:21px}.top-actions{gap:8px;font-size:10px}.content{padding:17px}.hero{padding:22px}.hero h2{font-size:25px}.hero-mark{font-size:38px}.metrics{gap:8px}.metric{padding:14px}.metric strong{font-size:18px}.panel{padding:15px}.filters{flex-wrap:wrap}.filters label{flex:1;min-width:135px}.barber-row{grid-template-columns:60px 1fr;gap:8px}.barber-value{grid-column:2;text-align:left}.movement-form{grid-template-columns:1fr}.movement-form button{grid-column:auto}.panel-head{align-items:flex-start}.inline-filter{display:grid!important}.inline-filter input{width:100%}.auth-card{padding:30px 23px}}
 
 .pin-form{margin-top:26px}.pin-form input{text-align:center;letter-spacing:12px;font-size:24px;font-weight:700}.pin-form button{margin-top:4px}.link-button{display:block;margin:17px auto 0;background:none;border:0;color:var(--gold);font-size:12px}
+
+/* Demonstrativo detalhado de produção */
+.breakdown-table td{vertical-align:middle;min-width:125px}
+.breakdown-table td:first-child,.breakdown-table th:first-child{min-width:190px}
+.breakdown-value{display:block;color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
+.breakdown-count{display:block;color:var(--muted);font-size:10px;margin-top:4px;font-weight:400}
+.breakdown-table tfoot th{border-top:1px solid var(--gold);border-bottom:0;padding-top:15px;color:var(--gold);font-size:11px}
+.breakdown-table tfoot th:first-child{color:var(--text)}
+@media(max-width:700px){.breakdown-table td{min-width:112px}.breakdown-table td:first-child{min-width:165px}}
