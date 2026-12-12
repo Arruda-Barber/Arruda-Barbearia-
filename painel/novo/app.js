@@ -46,7 +46,28 @@ function renderAll(){
   $("barberStats").innerHTML=totals.map(x=>'<div class="barber-row"><b>'+x.name+'</b><div class="bar-track"><div class="bar-fill" style="width:'+(x.total/max*100)+'%"></div></div><div class="barber-value">'+brl(x.total)+' <small>('+x.count+' serviços)</small></div></div>').join("");
   $("recentServices").innerHTML=sm.slice(0,7).map(serviceRow).join("")||emptyRow(5,"Nenhum serviço concluído neste mês");
   renderOverviewStatus(month);
+  renderServiceBreakdown(sm);
   renderServices();renderMovements();renderBookings();
+}
+function renderServiceBreakdown(rows){
+  const barbers=["Arruda","Felipe","Thalita"];
+  const grouped=new Map();
+  const totals=Object.fromEntries(barbers.map(name=>[name,{amount:0,count:0}]));
+  let grandAmount=0,grandCount=0;
+  rows.forEach(item=>{
+    const service=String(item.service||"Serviço não informado");
+    const barber=barbers.includes(item.barber)?item.barber:null;
+    const amount=Number(item.amount)||0;
+    if(!grouped.has(service)) grouped.set(service,{service,byBarber:Object.fromEntries(barbers.map(name=>[name,{amount:0,count:0}])),amount:0,count:0});
+    const group=grouped.get(service);
+    group.amount+=amount;group.count++;
+    grandAmount+=amount;grandCount++;
+    if(barber){group.byBarber[barber].amount+=amount;group.byBarber[barber].count++;totals[barber].amount+=amount;totals[barber].count++;}
+  });
+  const ordered=[...grouped.values()].sort((a,b)=>b.amount-a.amount);
+  const cell=x=>'<span class="breakdown-value">'+brl(x.amount)+'</span><small class="breakdown-count">'+x.count+' '+(x.count===1?'serviço':'serviços')+'</small>';
+  $("serviceBreakdown").innerHTML=ordered.map(group=>'<tr><td><b>'+esc(group.service)+'</b></td>'+barbers.map(name=>'<td>'+cell(group.byBarber[name])+'</td>').join('')+'<td>'+cell(group)+'</td></tr>').join("")||emptyRow(5,"Nenhum serviço registrado neste mês");
+  $("serviceBreakdownFoot").innerHTML='<tr><th>TOTAL DO MÊS</th>'+barbers.map(name=>'<th>'+brl(totals[name].amount)+'<small class="breakdown-count">'+totals[name].count+' serviços</small></th>').join('')+'<th>'+brl(grandAmount)+'<small class="breakdown-count">'+grandCount+' serviços</small></th></tr>';
 }
 function renderOverviewStatus(month){
   const rows=bookings.filter(x=>String(x.booking_date||"").slice(0,7)===month&&x.status!=="cancelled");
