@@ -47,6 +47,7 @@ function renderAll(){
   $("recentServices").innerHTML=sm.slice(0,7).map(serviceRow).join("")||emptyRow(5,"Nenhum serviço concluído neste mês");
   renderOverviewStatus(month);
   renderServiceBreakdown(sm);
+  renderBarberPeriodTotals(month);
   renderDailyCharts(sm,month);
   renderServices();renderMovements();renderBookings();
 }
@@ -84,6 +85,30 @@ function renderDailyCharts(rows,month){
   makeChart("countChart",[{values:daily.map(d=>d.count),color:"#c7a66a"}],{currency:false});
   const totalRevenue=total.reduce((s,v)=>s+v,0),daysWithSales=daily.filter(d=>d.count).length,peak=daily.reduce((a,b)=>b.total>a.total?b:a,daily[0]);
   $("chartSummary").innerHTML='<div><small>FATURAMENTO NO MÊS</small><b>'+brl(totalRevenue)+'</b></div><div><small>DIAS COM ATENDIMENTO</small><b>'+daysWithSales+' de '+days+'</b></div><div><small>MELHOR DIA</small><b>'+(peak.total?String(peak.day).padStart(2,"0")+'/'+String(mon).padStart(2,"0")+' · '+brl(peak.total):'—')+'</b></div>';
+}
+function renderBarberPeriodTotals(selectedMonth){
+  const barbers=["Arruda","Felipe","Thalita"];
+  const startMonth=(month,count)=>{
+    const [year,mon]=month.split("-").map(Number);
+    const date=new Date(year,mon-1-(count-1),1);
+    return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0");
+  };
+  const ranges=[
+    {label:"Mês selecionado",start:selectedMonth},
+    {label:"Últimos 3 meses",start:startMonth(selectedMonth,3)},
+    {label:"Últimos 12 meses",start:startMonth(selectedMonth,12)}
+  ];
+  const totals=barbers.map(barber=>{
+    const periods=ranges.map(range=>{
+      const matched=services.filter(item=>{
+        const month=String(item.service_date||"").slice(0,7);
+        return item.barber===barber&&month>=range.start&&month<=selectedMonth;
+      });
+      return {amount:matched.reduce((sum,item)=>sum+(Number(item.amount)||0),0),count:matched.length};
+    });
+    return {barber,periods};
+  });
+  $("barberPeriodTotals").innerHTML=totals.map(item=>'<tr><td><b>'+esc(item.barber)+'</b></td>'+item.periods.map(period=>'<td><span class="period-amount">'+brl(period.amount)+'</span><small class="breakdown-count">'+period.count+' '+(period.count===1?"serviço":"serviços")+'</small></td>').join("")+'</tr>').join("");
 }
 function renderServiceBreakdown(rows){
   const barbers=["Arruda","Felipe","Thalita"];
