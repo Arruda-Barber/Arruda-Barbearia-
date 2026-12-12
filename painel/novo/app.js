@@ -47,7 +47,43 @@ function renderAll(){
   $("recentServices").innerHTML=sm.slice(0,7).map(serviceRow).join("")||emptyRow(5,"Nenhum serviço concluído neste mês");
   renderOverviewStatus(month);
   renderServiceBreakdown(sm);
+  renderDailyCharts(sm,month);
   renderServices();renderMovements();renderBookings();
+}
+function svgEl(tag,attrs={},content=""){return '<'+tag+' '+Object.entries(attrs).map(([k,v])=>k+'="'+String(v).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"').join(" ")+'>'+content+'</'+tag+'>'}
+function renderDailyCharts(rows,month){
+  const [year,mon]=month.split("-").map(Number),days=new Date(year,mon,0).getDate();
+  const daily=Array.from({length:days},(_,i)=>({day:i+1,total:0,count:0,Arruda:0,Felipe:0,Thalita:0}));
+  rows.forEach(x=>{
+    const day=Number(String(x.service_date||"").slice(8,10));
+    if(day<1||day>days)return;
+    const p=daily[day-1],amount=Number(x.amount)||0;
+    p.total+=amount;p.count++;
+    if(Object.prototype.hasOwnProperty.call(p,x.barber))p[x.barber]+=amount;
+  });
+  const brlShort=v=>"R$ "+Math.round(v).toLocaleString("pt-BR");
+  const makeChart=(id,series,{currency=true,accumulated=false}={})=>{
+    const el=$(id);if(!el)return;
+    const W=Math.max(660,days*31),H=260,L=58,R=14,T=16,B=35,plotW=W-L-R,plotH=H-T-B;
+    let max=Math.max(1,...series.flatMap(s=>s.values));
+    const nice=Math.pow(10,Math.floor(Math.log10(max)));max=Math.ceil(max/(nice/2))*(nice/2);
+    const x=i=>L+(days===1?plotW/2:i/(days-1)*plotW),y=v=>T+plotH-(v/max*plotH);
+    let out='';
+    for(let n=0;n<=4;n++){const v=max*n/4,yy=y(v);out+=svgEl("line",{x1:L,y1:yy,x2:W-R,y2:yy,stroke:"#343434","stroke-width":1})+svgEl("text",{x:L-8,y:yy+4,"text-anchor":"end",fill:"#92918b","font-size":10},currency?brlShort(v):String(Math.round(v)));}
+    const labels=daily.map((d,i)=>i===0||d.day%5===0||d.day===days?svgEl("text",{x:x(i),y:H-10,"text-anchor":"middle",fill:"#92918b","font-size":10},String(d.day).padStart(2,"0")):"").join("");
+    series.forEach(s=>{
+      const points=s.values.map((v,i)=>x(i)+","+y(v)).join(" ");
+      out+=svgEl("polyline",{points,fill:"none",stroke:s.color,"stroke-width":2.8,"stroke-linejoin":"round","stroke-linecap":"round"});
+      s.values.forEach((v,i)=>{if(v>0)out+=svgEl("circle",{cx:x(i),cy:y(v),r:3.2,fill:s.color})});
+    });
+    el.setAttribute("viewBox","0 0 "+W+" "+H);el.setAttribute("width",W);el.setAttribute("height",H);el.innerHTML=out+labels;
+  };
+  const total=daily.map(d=>d.total),running=[];total.reduce((sum,v,i)=>{running[i]=sum+v;return sum+v},0);
+  makeChart("revenueChart",[{values:total,color:"#c7a66a"},{values:running,color:"#83b69a"}]);
+  makeChart("barberChart",["Arruda","Felipe","Thalita"].map((name,i)=>({values:daily.map(d=>d[name]),color:["#c7a66a","#80a9d2","#83b69a"][i]})));
+  makeChart("countChart",[{values:daily.map(d=>d.count),color:"#c7a66a"}],{currency:false});
+  const totalRevenue=total.reduce((s,v)=>s+v,0),daysWithSales=daily.filter(d=>d.count).length,peak=daily.reduce((a,b)=>b.total>a.total?b:a,daily[0]);
+  $("chartSummary").innerHTML='<div><small>FATURAMENTO NO MÊS</small><b>'+brl(totalRevenue)+'</b></div><div><small>DIAS COM ATENDIMENTO</small><b>'+daysWithSales+' de '+days+'</b></div><div><small>MELHOR DIA</small><b>'+(peak.total?String(peak.day).padStart(2,"0")+'/'+String(mon).padStart(2,"0")+' · '+brl(peak.total):'—')+'</b></div>';
 }
 function renderServiceBreakdown(rows){
   const barbers=["Arruda","Felipe","Thalita"];
