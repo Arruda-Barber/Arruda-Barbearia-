@@ -16,3 +16,17 @@
 .breakdown-table tfoot th{border-top:1px solid var(--gold);border-bottom:0;padding-top:15px;color:var(--gold);font-size:11px}
 .breakdown-table tfoot th:first-child{color:var(--text)}
 @media(max-width:700px){.breakdown-table td{min-width:112px}.breakdown-table td:first-child{min-width:165px}}
+
+/* Gráficos financeiros mensais */
+.chart-panel{overflow:hidden}
+.chart-legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:-4px 0 12px}
+.chart-legend span{display:flex;align-items:center;gap:7px}
+.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.legend-dot.gold{background:#c7a66a}.legend-dot.green{background:#83b69a}.legend-dot.blue{background:#80a9d2}
+.chart-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.finance-chart{display:block;max-width:none;min-width:100%;height:260px}
+.chart-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:15px;margin-top:8px}
+.chart-summary div{display:grid;gap:6px}
+.chart-summary small{font-size:9px;letter-spacing:1px;color:var(--muted)}
+.chart-summary b{font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}
+@media(max-width:700px){.chart-summary{gap:8px}.chart-summary b{font-size:12px}.chart-summary small{font-size:8px}.finance-chart{height:235px}}
