@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909">
 <title>Arruda Barber | Financeiro Novo</title>
-<link rel="stylesheet" href="./style.css?v=20261212-1">
+<link rel="stylesheet" href="./style.css?v=20261212-3">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1"></script>
-<script defer src="./app.js?v=20261212-1"></script>
+<script defer src="./app.js?v=20261212-3"></script>
 </head>
 <body>
 <div id="pinView" class="auth-shell">
@@ -80,6 +80,11 @@
         <section class="panel">
           <div class="panel-head"><div><p class="eyebrow">PRODUÇÃO DA EQUIPE</p><h3>Faturamento por serviço e profissional</h3><p class="muted">Quantidade realizada e receita gerada no mês selecionado.</p></div></div>
           <div class="table-wrap"><table class="breakdown-table"><thead><tr><th>SERVIÇO</th><th>ARRUDA</th><th>FELIPE</th><th>THALITA</th><th>TOTAL</th></tr></thead><tbody id="serviceBreakdown"></tbody><tfoot id="serviceBreakdownFoot"></tfoot></table></div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><div><p class="eyebrow">RESULTADO POR PROFISSIONAL</p><h3>Faturamento por período</h3><p class="muted">Total faturado por cada barbeiro no mês de referência, nos últimos 3 meses e nos últimos 12 meses.</p></div></div>
+          <div class="table-wrap"><table class="period-table"><thead><tr><th>PROFISSIONAL</th><th>MÊS SELECIONADO</th><th>ÚLTIMOS 3 MESES</th><th>ÚLTIMOS 12 MESES</th></tr></thead><tbody id="barberPeriodTotals"></tbody></table></div>
+          <p class="period-note">Os períodos incluem o mês escolhido no filtro. São considerados somente serviços registrados no financeiro.</p>
         </section>
         <section class="panel"><div class="panel-head"><div><p class="eyebrow">MOVIMENTAÇÃO</p><h3>Atendimentos recentes</h3></div><button class="text-button" data-go="services">Ver todos →</button></div><div class="table-wrap"><table><thead><tr><th>DATA</th><th>CLIENTE</th><th>SERVIÇO</th><th>BARBEIRO</th><th>VALOR</th></tr></thead><tbody id="recentServices"></tbody></table></div></section>
       </section>
