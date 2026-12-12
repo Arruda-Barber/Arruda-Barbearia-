@@ -48,6 +48,7 @@ function renderAll(){
   renderOverviewStatus(month);
   renderServiceBreakdown(sm);
   renderBarberPeriodTotals(month);
+  renderProfessionalReport(month);
   renderDailyCharts(sm,month);
   renderServices();renderMovements();renderBookings();
 }
@@ -85,6 +86,59 @@ function renderDailyCharts(rows,month){
   makeChart("countChart",[{values:daily.map(d=>d.count),color:"#c7a66a"}],{currency:false});
   const totalRevenue=total.reduce((s,v)=>s+v,0),daysWithSales=daily.filter(d=>d.count).length,peak=daily.reduce((a,b)=>b.total>a.total?b:a,daily[0]);
   $("chartSummary").innerHTML='<div><small>FATURAMENTO NO MÊS</small><b>'+brl(totalRevenue)+'</b></div><div><small>DIAS COM ATENDIMENTO</small><b>'+daysWithSales+' de '+days+'</b></div><div><small>MELHOR DIA</small><b>'+(peak.total?String(peak.day).padStart(2,"0")+'/'+String(mon).padStart(2,"0")+' · '+brl(peak.total):'—')+'</b></div>';
+}
+function renderProfessionalReport(selectedMonth){
+  const barbers=["Arruda","Felipe","Thalita"];
+  const [year,monthNumber]=selectedMonth.split("-").map(Number);
+  const end=new Date(Date.UTC(year,monthNumber,0));
+  const start=new Date(end.getTime()-29*86400000);
+  const iso=d=>d.toISOString().slice(0,10);
+  const startDate=iso(start),endDate=iso(end);
+  const periodRows=services.filter(item=>{
+    const date=String(item.service_date||"").slice(0,10);
+    return date>=startDate&&date<=endDate;
+  });
+  const paymentKey=value=>{
+    const normalized=String(value||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    if(normalized==="pix")return "pix";
+    if(normalized==="cartao"||normalized==="credito"||normalized==="debito")return "card";
+    if(normalized==="dinheiro"||normalized==="cash")return "cash";
+    return "other";
+  };
+  const summaries=barbers.map(barber=>{
+    const rows=periodRows.filter(item=>item.barber===barber);
+    const sum=rows.reduce((total,item)=>total+(Number(item.amount)||0),0);
+    const payments={pix:0,card:0,cash:0,other:0};
+    rows.forEach(item=>payments[paymentKey(item.payment_method)]+=(Number(item.amount)||0));
+    return {barber,count:rows.length,total:sum,payments};
+  });
+  $("professionalSummary").innerHTML=summaries.map(item=>'<tr><td><b>'+esc(item.barber)+'</b></td><td>'+item.count+'</td><td><span class="period-amount">'+brl(item.total)+'</span></td><td>'+brl(item.payments.pix)+'</td><td>'+brl(item.payments.card)+'</td><td>'+brl(item.payments.cash)+'</td><td>'+brl(item.total/30)+'</td><td>'+(item.count/30).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+'</td></tr>').join("");
+  $("professionalPeriodNote").textContent="Período analisado: "+new Date(startDate+"T12:00:00").toLocaleDateString("pt-BR")+" a "+new Date(endDate+"T12:00:00").toLocaleDateString("pt-BR")+" (30 dias). A média diária divide o faturamento e os atendimentos por 30. Pagamentos não identificados aparecem como zero nas colunas Pix, Cartão e Dinheiro.";
+  const daily=Array.from({length:30},(_,index)=>{
+    const date=new Date(start.getTime()+index*86400000);
+    return {date:iso(date),byBarber:Object.fromEntries(barbers.map(name=>[name,{count:0,total:0}]))};
+  });
+  const indexByDate=new Map(daily.map((item,index)=>[item.date,index]));
+  periodRows.forEach(item=>{
+    const date=String(item.service_date||"").slice(0,10),index=indexByDate.get(date);
+    if(index===undefined||!daily[index].byBarber[item.barber])return;
+    const slot=daily[index].byBarber[item.barber];
+    slot.count++;slot.total+=Number(item.amount)||0;
+  });
+  const totals={count:0,total:0};
+  const barberTotals=Object.fromEntries(barbers.map(name=>[name,{count:0,total:0}]));
+  $("professionalDailyRows").innerHTML=daily.map(day=>{
+    let dayCount=0,dayTotal=0;
+    const cells=barbers.map(name=>{
+      const value=day.byBarber[name];
+      dayCount+=value.count;dayTotal+=value.total;
+      barberTotals[name].count+=value.count;barberTotals[name].total+=value.total;
+      return '<td>'+value.count+'</td><td>'+brl(value.total)+'</td>';
+    }).join("");
+    totals.count+=dayCount;totals.total+=dayTotal;
+    return '<tr><td>'+new Date(day.date+"T12:00:00").toLocaleDateString("pt-BR")+'</td>'+cells+'<td><b>'+brl(dayTotal)+'</b><small class="breakdown-count">'+dayCount+' atendimentos</small></td></tr>';
+  }).join("");
+  $("professionalDailyFoot").innerHTML='<tr><th>TOTAL DOS 30 DIAS</th>'+barbers.map(name=>'<th>'+barberTotals[name].count+' atend.</th><th>'+brl(barberTotals[name].total)+'</th>').join("")+'<th>'+brl(totals.total)+'<small class="breakdown-count">'+totals.count+' atendimentos</small></th></tr>';
 }
 function renderBarberPeriodTotals(selectedMonth){
   const barbers=["Arruda","Felipe","Thalita"];
