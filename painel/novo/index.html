@@ -62,6 +62,21 @@
           <section class="panel"><div class="panel-head"><div><p class="eyebrow">DESEMPENHO</p><h3>Desempenho por profissional</h3></div></div><div id="barberStats" class="barber-stats"></div></section>
           <section class="panel"><div class="panel-head"><div><p class="eyebrow">SALDO DO MÊS</p><h3>Consolidado financeiro</h3></div></div><div class="balance" id="cashBalance">R$ 0,00</div><p class="muted">Serviços + entradas extras − despesas</p><div class="cash-lines"><div><span>Entradas totais</span><b id="totalIn">R$ 0,00</b></div><div><span>Saídas totais</span><b id="totalOut">R$ 0,00</b></div></div></section>
         </div>
+        <section class="panel chart-panel">
+          <div class="panel-head"><div><p class="eyebrow">EVOLUÇÃO DO MÊS</p><h3>Faturamento diário</h3><p class="muted">Do primeiro ao último dia do mês selecionado.</p></div></div>
+          <div class="chart-legend"><span><i class="legend-dot gold"></i>Faturamento diário</span><span><i class="legend-dot green"></i>Acumulado no mês</span></div>
+          <div class="chart-scroll"><svg id="revenueChart" class="finance-chart" role="img" aria-label="Gráfico de faturamento diário e acumulado"></svg></div>
+          <div id="chartSummary" class="chart-summary"></div>
+        </section>
+        <section class="panel chart-panel">
+          <div class="panel-head"><div><p class="eyebrow">DESEMPENHO INDIVIDUAL</p><h3>Faturamento diário por profissional</h3><p class="muted">Comparativo de produção ao longo do mês.</p></div></div>
+          <div class="chart-legend"><span><i class="legend-dot gold"></i>Arruda</span><span><i class="legend-dot blue"></i>Felipe</span><span><i class="legend-dot green"></i>Thalita</span></div>
+          <div class="chart-scroll"><svg id="barberChart" class="finance-chart" role="img" aria-label="Gráfico comparativo dos barbeiros"></svg></div>
+        </section>
+        <section class="panel chart-panel">
+          <div class="panel-head"><div><p class="eyebrow">PRODUTIVIDADE</p><h3>Atendimentos por dia</h3><p class="muted">Quantidade de serviços concluídos em cada data.</p></div></div>
+          <div class="chart-scroll"><svg id="countChart" class="finance-chart" role="img" aria-label="Gráfico de quantidade de serviços por dia"></svg></div>
+        </section>
         <section class="panel">
           <div class="panel-head"><div><p class="eyebrow">PRODUÇÃO DA EQUIPE</p><h3>Faturamento por serviço e profissional</h3><p class="muted">Quantidade realizada e receita gerada no mês selecionado.</p></div></div>
           <div class="table-wrap"><table class="breakdown-table"><thead><tr><th>SERVIÇO</th><th>ARRUDA</th><th>FELIPE</th><th>THALITA</th><th>TOTAL</th></tr></thead><tbody id="serviceBreakdown"></tbody><tfoot id="serviceBreakdownFoot"></tfoot></table></div>
