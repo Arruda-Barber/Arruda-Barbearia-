@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909">
 <title>Arruda Barber | Financeiro Novo</title>
-<link rel="stylesheet" href="./style.css?v=20261211-1">
+<link rel="stylesheet" href="./style.css?v=20261212-1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1"></script>
-<script defer src="./app.js?v=20261211-1"></script>
+<script defer src="./app.js?v=20261212-1"></script>
 </head>
 <body>
 <div id="pinView" class="auth-shell">
@@ -44,7 +44,7 @@
     </header>
     <div class="content">
       <section id="tab-overview" class="tab">
-        <div class="hero"><div><p class="eyebrow">ARRUDA BARBER</p><h2>Seu negócio.<br><em>Seus resultados.</em></h2><p>Resumo dos serviços e do financeiro.</p></div><div class="hero-mark">💈</div></div>
+        <div class="hero"><div><p class="eyebrow">ARRUDA BARBER</p><h2>Gestão inteligente.<br><em>Resultados claros.</em></h2><p>Acompanhe o desempenho da equipe, os serviços e a saúde financeira da barbearia.</p></div><div class="hero-mark">💈</div></div>
         <div class="filters"><label>Mês de referência<input type="month" id="monthFilter"></label></div>
         <div class="metrics">
           <article class="metric"><span>FATURAMENTO COM SERVIÇOS</span><strong id="mRevenue">R$ 0,00</strong><small>Atendimentos concluídos</small></article>
@@ -55,14 +55,18 @@
           <article class="metric"><span>DESPESAS</span><strong id="mExpense">R$ 0,00</strong><small>Saídas registradas</small></article>
         </div>
         <div class="two-col">
-          <section class="panel"><div class="panel-head"><div><p class="eyebrow">ATENDIMENTOS</p><h3>Quem foi atendido</h3></div></div><div id="overviewAttended"></div></section>
-          <section class="panel"><div class="panel-head"><div><p class="eyebrow">FALTAS</p><h3>Quem não compareceu</h3></div></div><div id="overviewNoShow"></div></section>
+          <section class="panel"><div class="panel-head"><div><p class="eyebrow">ATENDIMENTOS</p><h3>Atendimentos concluídos</h3></div></div><div id="overviewAttended"></div></section>
+          <section class="panel"><div class="panel-head"><div><p class="eyebrow">FALTAS</p><h3>Clientes ausentes</h3></div></div><div id="overviewNoShow"></div></section>
         </div>
         <div class="two-col">
-          <section class="panel"><div class="panel-head"><div><p class="eyebrow">DESEMPENHO</p><h3>Resultado por barbeiro</h3></div></div><div id="barberStats" class="barber-stats"></div></section>
-          <section class="panel"><div class="panel-head"><div><p class="eyebrow">SALDO DO MÊS</p><h3>Resumo financeiro</h3></div></div><div class="balance" id="cashBalance">R$ 0,00</div><p class="muted">Serviços + entradas extras − despesas</p><div class="cash-lines"><div><span>Entradas totais</span><b id="totalIn">R$ 0,00</b></div><div><span>Saídas totais</span><b id="totalOut">R$ 0,00</b></div></div></section>
+          <section class="panel"><div class="panel-head"><div><p class="eyebrow">DESEMPENHO</p><h3>Desempenho por profissional</h3></div></div><div id="barberStats" class="barber-stats"></div></section>
+          <section class="panel"><div class="panel-head"><div><p class="eyebrow">SALDO DO MÊS</p><h3>Consolidado financeiro</h3></div></div><div class="balance" id="cashBalance">R$ 0,00</div><p class="muted">Serviços + entradas extras − despesas</p><div class="cash-lines"><div><span>Entradas totais</span><b id="totalIn">R$ 0,00</b></div><div><span>Saídas totais</span><b id="totalOut">R$ 0,00</b></div></div></section>
         </div>
-        <section class="panel"><div class="panel-head"><div><p class="eyebrow">MOVIMENTAÇÃO</p><h3>Últimos serviços realizados</h3></div><button class="text-button" data-go="services">Ver todos →</button></div><div class="table-wrap"><table><thead><tr><th>DATA</th><th>CLIENTE</th><th>SERVIÇO</th><th>BARBEIRO</th><th>VALOR</th></tr></thead><tbody id="recentServices"></tbody></table></div></section>
+        <section class="panel">
+          <div class="panel-head"><div><p class="eyebrow">PRODUÇÃO DA EQUIPE</p><h3>Faturamento por serviço e profissional</h3><p class="muted">Quantidade realizada e receita gerada no mês selecionado.</p></div></div>
+          <div class="table-wrap"><table class="breakdown-table"><thead><tr><th>SERVIÇO</th><th>ARRUDA</th><th>FELIPE</th><th>THALITA</th><th>TOTAL</th></tr></thead><tbody id="serviceBreakdown"></tbody><tfoot id="serviceBreakdownFoot"></tfoot></table></div>
+        </section>
+        <section class="panel"><div class="panel-head"><div><p class="eyebrow">MOVIMENTAÇÃO</p><h3>Atendimentos recentes</h3></div><button class="text-button" data-go="services">Ver todos →</button></div><div class="table-wrap"><table><thead><tr><th>DATA</th><th>CLIENTE</th><th>SERVIÇO</th><th>BARBEIRO</th><th>VALOR</th></tr></thead><tbody id="recentServices"></tbody></table></div></section>
       </section>
 
       <section id="tab-services" class="tab hidden">
