@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909">
 <title>Arruda Barber | Financeiro Novo</title>
-<link rel="stylesheet" href="./style.css?v=20261212-3">
+<link rel="stylesheet" href="./style.css?v=20261212-4">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1"></script>
-<script defer src="./app.js?v=20261212-3"></script>
+<script defer src="./app.js?v=20261212-4"></script>
 </head>
 <body>
 <div id="pinView" class="auth-shell">
@@ -85,6 +85,13 @@
           <div class="panel-head"><div><p class="eyebrow">RESULTADO POR PROFISSIONAL</p><h3>Faturamento por período</h3><p class="muted">Total faturado por cada barbeiro no mês de referência, nos últimos 3 meses e nos últimos 12 meses.</p></div></div>
           <div class="table-wrap"><table class="period-table"><thead><tr><th>PROFISSIONAL</th><th>MÊS SELECIONADO</th><th>ÚLTIMOS 3 MESES</th><th>ÚLTIMOS 12 MESES</th></tr></thead><tbody id="barberPeriodTotals"></tbody></table></div>
           <p class="period-note">Os períodos incluem o mês escolhido no filtro. São considerados somente serviços registrados no financeiro.</p>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><div><p class="eyebrow">RELATÓRIO INDIVIDUAL</p><h3>Faturamento de cada profissional</h3><p class="muted">Atendimentos, receita, formas de pagamento e médias diárias em uma janela de 30 dias.</p></div></div>
+          <div class="table-wrap"><table class="professional-report"><thead><tr><th>PROFISSIONAL</th><th>ATENDIMENTOS</th><th>FATURAMENTO</th><th>PIX</th><th>CARTÃO</th><th>DINHEIRO</th><th>MÉDIA DIÁRIA</th><th>MÉDIA DE ATEND./DIA</th></tr></thead><tbody id="professionalSummary"></tbody></table></div>
+          <p id="professionalPeriodNote" class="period-note"></p>
+          <div class="panel-head daily-detail-head"><div><p class="eyebrow">DETALHAMENTO DIÁRIO</p><h3>Movimento dos 30 dias</h3><p class="muted">Receita e quantidade de atendimentos de cada profissional por dia.</p></div></div>
+          <div class="table-wrap"><table class="professional-daily"><thead><tr><th>DATA</th><th>ARRUDA · ATEND.</th><th>ARRUDA · VALOR</th><th>FELIPE · ATEND.</th><th>FELIPE · VALOR</th><th>THALITA · ATEND.</th><th>THALITA · VALOR</th><th>TOTAL DO DIA</th></tr></thead><tbody id="professionalDailyRows"></tbody><tfoot id="professionalDailyFoot"></tfoot></table></div>
         </section>
         <section class="panel"><div class="panel-head"><div><p class="eyebrow">MOVIMENTAÇÃO</p><h3>Atendimentos recentes</h3></div><button class="text-button" data-go="services">Ver todos →</button></div><div class="table-wrap"><table><thead><tr><th>DATA</th><th>CLIENTE</th><th>SERVIÇO</th><th>BARBEIRO</th><th>VALOR</th></tr></thead><tbody id="recentServices"></tbody></table></div></section>
       </section>
