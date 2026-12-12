@@ -43,8 +43,8 @@ function renderAll(){
   const activeDays=new Set(sm.map(x=>String(x.service_date||"").slice(0,10))).size;
   $("mTicket").textContent=brl(sm.length?revenue/sm.length:0);
   $("mDailyAverage").textContent=brl(activeDays?revenue/activeDays:0);
-  const monthBookings=bookings.filter(x=>String(x.booking_date||"").slice(0,7)===month&&x.status!=="cancelled");
-  const attendanceRate=monthBookings.length?attended/monthBookings.length*100:null;
+  const resolvedBookings=attended+noShows;
+  const attendanceRate=resolvedBookings?attended/resolvedBookings*100:null;
   $("mAttendanceRate").textContent=attendanceRate===null?"—":attendanceRate.toLocaleString("pt-BR",{maximumFractionDigits:1})+"%";
   const payments={"Pix":0,"Cartão":0,"Dinheiro":0,"Outros":0};
   sm.forEach(item=>{const key=String(item.payment_method||"").trim().toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");const bucket=key==="pix"?"Pix":key==="cartao"||key==="credito"||key==="debito"?"Cartão":key==="dinheiro"||key==="cash"?"Dinheiro":"Outros";payments[bucket]+=Number(item.amount)||0;});
