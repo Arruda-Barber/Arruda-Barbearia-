@@ -52,3 +52,6 @@
 .professional-daily tfoot th{border-top:1px solid var(--gold);border-bottom:0;color:var(--gold);padding-top:15px}
 .professional-daily tfoot th:first-child{color:var(--text)}
 @media(max-width:700px){.professional-report td{min-width:118px}.professional-daily td{min-width:115px}.daily-detail-head{margin-top:22px}}
+
+/* Logo oficial Arruda Barber */
+.brand-logo{display:block;width:150px;max-width:100%;height:90px;object-fit:contain;object-position:left center;margin:0 0 18px}.side-brand .brand-logo.small{width:48px;height:48px;object-fit:contain;margin:0;flex:0 0 48px}
