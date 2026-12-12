@@ -37,3 +37,18 @@
 .period-amount{display:block;color:var(--green);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
 .period-note{font-size:10px;color:var(--muted);margin:13px 0 0;line-height:1.5}
 @media(max-width:700px){.period-table td{min-width:135px}.period-amount{font-size:13px}}
+
+/* Relatório completo de faturamento por profissional */
+.professional-report td,.professional-daily td{vertical-align:middle}
+.professional-report td{min-width:125px}
+.professional-report td:first-child{min-width:115px}
+.professional-report td:nth-child(2){font-weight:700}
+.professional-report td:nth-child(3){color:var(--green)}
+.professional-report td:nth-child(7),.professional-report td:nth-child(8){font-weight:700;color:var(--gold)}
+.daily-detail-head{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.professional-daily td{font-variant-numeric:tabular-nums}
+.professional-daily td:first-child{color:var(--muted)}
+.professional-daily td:nth-child(3),.professional-daily td:nth-child(5),.professional-daily td:nth-child(7){color:var(--green);font-weight:600}
+.professional-daily tfoot th{border-top:1px solid var(--gold);border-bottom:0;color:var(--gold);padding-top:15px}
+.professional-daily tfoot th:first-child{color:var(--text)}
+@media(max-width:700px){.professional-report td{min-width:118px}.professional-daily td{min-width:115px}.daily-detail-head{margin-top:22px}}
