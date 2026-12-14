@@ -65,7 +65,7 @@ $("dashMonth").addEventListener("change",()=>loadDashboard().catch(e=>msg("drawM
 async function loadDashboard(){
   const data=await api("dashboard",{month:$("dashMonth").value||monthNow()});
   $("ranking").innerHTML="";
-  if(!data.ranking.length){$("ranking").textContent="Ainda não há checklists registrados neste mês.";return;}
+  if(!data.ranking.length){$("ranking").textContent="Ainda não há tarefas concluídas neste mês.";return;}
   data.ranking.forEach((s,i)=>{const el=document.createElement("div");el.className="rank";const n=document.createElement("span");n.className="ranknum";n.textContent="#"+(i+1);const label=document.createElement("span");label.textContent=s.name+" · "+s.days+" dias";const score=document.createElement("span");score.className="score";score.textContent=s.points+" pts";el.append(n,label,score);$("ranking").append(el);});
   try{const h=await api("draw_history");$("drawHistory").innerHTML=(h.draws||[]).map(d=>'<div class="notice">'+d.month_key.slice(0,7)+' · sorteio realizado</div>').join("")||'<p class="muted">Nenhum sorteio realizado ainda.</p>';}catch(e){$("drawHistory").textContent="";}
 }
