@@ -14,7 +14,7 @@ function showLogin(){ $("loginView").classList.remove("hidden"); $("appView").cl
 function showApp(name){ $("loginView").classList.add("hidden"); $("appView").classList.remove("hidden"); $("welcome").textContent=name; document.querySelectorAll(".admin-only").forEach(x=>x.classList.toggle("hidden",currentRole!=="admin")); }
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{role=btn.dataset.role;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));$("staffLogin").classList.toggle("hidden",role!=="staff");$("adminLogin").classList.toggle("hidden",role!=="admin");msg("loginMessage","");}));
 async function initLogin(){
-  try { const s=await api("status",{},false); if(!s.setup_complete){ document.querySelector('[data-role="admin"]').textContent="Configurar administrador"; role="admin"; document.querySelector('[data-role="admin"]').click(); $("setupHint").textContent="Primeiro acesso: crie um PIN administrativo de 4 a 8 números."; $("adminPinLabel").textContent="Criar PIN"; $("adminPin2Label").classList.remove("hidden"); $("adminPin2").classList.remove("hidden"); $("loginBtn").textContent="Criar acesso administrativo"; $("loginBtn").dataset.setup="1"; } else { $("loginBtn").dataset.setup="0"; } } catch(e){msg("loginMessage","Não foi possível conectar ao sistema. Verifique sua internet.",true);}
+  try { const s=await api("status",{},false); if(!s.setup_complete){ document.querySelector('[data-role="admin"]').textContent="Configurar administrador"; role="admin"; document.querySelector('[data-role="admin"]').click(); $("setupHint").textContent="Primeiro acesso: informe o código inicial e crie um PIN administrativo de 4 a 8 números."; $("setupKeyLabel").classList.remove("hidden"); $("setupKey").classList.remove("hidden"); $("adminPinLabel").textContent="Criar PIN"; $("adminPin2Label").classList.remove("hidden"); $("adminPin2").classList.remove("hidden"); $("loginBtn").textContent="Criar acesso administrativo"; $("loginBtn").dataset.setup="1"; } else { $("loginBtn").dataset.setup="0"; } } catch(e){msg("loginMessage","Não foi possível conectar ao sistema. Verifique sua internet.",true);}
 }
 $("loginBtn").addEventListener("click",async()=>{
   try{
@@ -22,7 +22,7 @@ $("loginBtn").addEventListener("click",async()=>{
     let result;
     if(role==="admin" && $("loginBtn").dataset.setup==="1"){
       if(pin!==$("adminPin2").value) throw new Error("Os PINs não coincidem.");
-      result=await api("setup_admin",{pin},false);
+      result=await api("setup_admin",{pin,setup_key:$("setupKey").value},false);
     } else result=await api("login",{role,name:$("staffName").value,pin},false);
     token=result.token;localStorage.setItem("arruda_org_token",token);currentRole=result.role;currentStaff=result.name||null;
     showApp(currentRole==="admin"?"Administrador":currentStaff);
