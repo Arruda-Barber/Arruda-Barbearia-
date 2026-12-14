@@ -231,3 +231,11 @@ footer{letter-spacing:2.8px}
  .section-head h2{font-size:23px}
  .rank{min-height:64px}
 }
+
+/* Mensagem motivacional */
+
+.motivation-card{margin-top:16px;padding:18px 19px;border:1px solid #8c7042;border-radius:13px;background:linear-gradient(115deg,#302617 0%,#1d1912 58%,#15130f 100%);box-shadow:inset 3px 0 #d8b66e,0 10px 25px #0005}
+.motivation-kicker{display:block;margin-bottom:7px;color:#d8b66e;font-size:9px;font-weight:850;letter-spacing:2.5px}
+.motivation-card h3{margin:0 0 6px;color:#f1d99f;font-size:17px;letter-spacing:-.25px}
+.motivation-card p{margin:0;color:#d2c8b5;font-size:13px;line-height:1.6}
+@media(max-width:700px){.motivation-card{padding:15px}.motivation-card h3{font-size:16px}}
