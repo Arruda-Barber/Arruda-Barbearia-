@@ -68,3 +68,142 @@ footer{color:#a59a86}
 /* Logo oficial Arruda Barber no cabeçalho */
 .brand .mark{display:flex;align-items:center;justify-content:center;overflow:hidden;background:#090909;border:1.5px solid var(--gold-bright);box-shadow:0 0 24px #d4ad6225}
 .brand .mark img{display:block;width:100%;height:100%;object-fit:contain;padding:4px}
+
+
+/* ===== ARRUDA BARBER · acabamento premium ===== */
+:root{
+  --gold:#e8c477;--gold-bright:#f6d998;--line:#393124;
+  --panel:#171613;--text:#f7f3e9;--muted:#aaa293;
+  --surface:#100f0d;--success:#c5e4a7;
+}
+*{ -webkit-tap-highlight-color:transparent }
+body{
+  background:
+    radial-gradient(ellipse at 50% -12%,#59432166 0,transparent 42%),
+    radial-gradient(ellipse at 100% 45%,#29211655 0,transparent 38%),
+    #090909;
+  background-attachment:fixed;
+  letter-spacing:.01em;
+}
+.shell{width:min(980px,calc(100% - 32px));padding:30px 0 24px}
+.brand{gap:18px;margin:0 0 26px;padding:10px 2px 22px;border-bottom:1px solid #8a6a3544}
+.brand .mark{width:78px;height:78px;border-radius:16px;border-color:#b58b45;background:#080808;box-shadow:0 8px 28px #0009,0 0 28px #d5aa4a18}
+.brand .mark img{padding:5px}
+.brand .eyebrow{font-size:10px;letter-spacing:3.2px;color:#d8b66e}
+.brand h1{font-size:clamp(25px,4.7vw,36px);font-weight:780;letter-spacing:-1.1px}
+.brand .muted{font-size:14px;color:#b8af9e;margin-top:8px}
+h2{font-size:clamp(21px,3vw,26px);letter-spacing:-.45px;font-weight:750}
+h3{letter-spacing:-.2px}
+.panel{
+  border:1px solid #51432d;border-radius:18px;padding:25px;
+  background:linear-gradient(145deg,#201d18f5 0%,#171613f7 52%,#11100efc 100%);
+  box-shadow:0 24px 65px #0009,inset 0 1px #ffffff0c;
+}
+.login-panel{max-width:480px;padding:26px}
+.tabs{padding:5px;background:#0d0c0b;border:1px solid #383126;border-radius:12px;gap:6px}
+.tab{flex:1;border:1px solid transparent;border-radius:9px;background:transparent;padding:11px 12px;font-weight:700}
+.tab.active{background:linear-gradient(135deg,#40321d,#282014);border-color:#9c783d;color:#f4d795;box-shadow:inset 0 1px #ffffff0d}
+label{font-size:12px;font-weight:700;letter-spacing:.025em;color:#d9d0bf;margin:15px 0 7px}
+input,select{
+  min-height:46px;border:1px solid #484033;border-radius:11px;
+  background:#0d0c0a;color:#f6f0e4;padding:12px 14px;
+  transition:border-color .18s,box-shadow .18s,background .18s;
+}
+input:focus,select:focus{outline:0;border-color:#d5ad61;box-shadow:0 0 0 3px #d5ad6124;background:#12100d}
+input::placeholder{color:#746e62}
+.primary{
+  min-height:44px;border-radius:11px;padding:12px 18px;
+  background:linear-gradient(135deg,#f5d99a 0%,#dfb96d 48%,#bd9148 100%);
+  color:#17120a;font-weight:850;letter-spacing:.015em;
+  box-shadow:0 7px 20px #d6ad5b20,inset 0 1px #fff8;
+}
+.primary:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 10px 25px #d6ad5b30}
+.primary:active{transform:translateY(0) scale(.99)}
+.primary:disabled{filter:grayscale(.25);box-shadow:none}
+.ghost,.navbtn,.tab,.refresh-btn{font-weight:700}
+.ghost{border-radius:10px;border-color:#494033;background:#211e18;padding:10px 15px}
+.ghost:hover{border-color:#a8864c;color:#f0d18e;background:#2b2419}
+.topbar{margin:4px 0 20px;padding:16px 18px;border:1px solid #51432d;border-radius:15px;background:linear-gradient(110deg,#211c14,#14120f);box-shadow:0 10px 30px #0005}
+.topbar .eyebrow{font-size:9px}
+.topbar h2{margin:2px 0 0}
+.nav{gap:8px;border:0;padding:0 0 14px;margin-bottom:4px}
+.navbtn{flex:1;min-width:95px;border:1px solid #3c3529;border-radius:11px;background:#171511;color:#bdb4a3;padding:12px 13px}
+.navbtn.active{background:linear-gradient(135deg,#40321d,#241d13);border-color:#a9874d;color:#f4d795;box-shadow:inset 0 1px #ffffff10,0 5px 16px #0004}
+.page{margin-bottom:18px}
+.section-head{gap:18px;margin-bottom:22px}
+.section-subtitle{font-size:13px;color:#b8ae9c;margin-top:6px}
+.section-head input{border-radius:11px}
+.section-actions{gap:8px}
+.refresh-btn{min-height:44px;border-radius:11px;border:1px solid #806336;background:linear-gradient(135deg,#302719,#1d1912);padding:10px 15px}
+.refresh-btn:hover{border-color:#d4b16c;background:#3a2e1b}
+.notice{border-radius:12px;background:#2a2114;border-color:#70572e}
+.task-list{gap:11px}
+.task{
+  min-height:58px;padding:14px 16px;border-radius:13px;
+  background:linear-gradient(110deg,#1b1915,#11100e);
+  border:1px solid #393329;box-shadow:0 5px 15px #0003;
+  transition:transform .16s,border-color .16s,background .16s,box-shadow .16s;
+}
+.task:not(.done):hover{transform:translateY(-1px);border-color:#80643b}
+.task input{width:21px;height:21px;accent-color:#e8c477}
+.task .taskname{font-weight:650;color:#eee7d9}
+.task .task-meta{font-size:11px;letter-spacing:.02em}
+.task.selected{background:linear-gradient(110deg,#3b2e19,#211b12);border-color:#d4b16c;box-shadow:0 0 0 1px #e4bd7020,0 7px 20px #0005}
+.task.done{background:linear-gradient(110deg,#1d2118,#12140f);border-color:#46523a}
+.task.done .taskname{color:#9caa8f}
+.check-footer{display:block;border-top:1px solid #51432d;padding-top:18px;margin-top:22px}
+.progress-line{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.progress-line strong{font-size:15px}
+.progress-line span{font-size:12px;color:#aaa293}
+.confirm-tasks{margin-top:16px;min-height:48px}
+.confirmation-result{padding-top:4px}
+.ranking{gap:12px;margin:20px 0}
+.rank{
+  grid-template-columns:46px minmax(0,1fr) auto;min-height:66px;
+  padding:13px 16px;border-radius:13px;border:1px solid #40382b;
+  background:linear-gradient(110deg,#201c15,#12110f);box-shadow:0 5px 15px #0003;
+}
+.rank:first-child{border-color:#9c783d;background:linear-gradient(110deg,#3a2d18,#1c1811)}
+.ranknum{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#302719;border:1px solid #70572e}
+.rank:first-child .ranknum{background:linear-gradient(135deg,#f2d38d,#bd9148);color:#1b1409}
+.score{font-size:15px}
+.schedule-row,.pin-row,.admin-task{padding:13px 0;border-bottom-color:#393329}
+.admin-task{gap:12px}
+.admin-task-label{line-height:1.45;color:#e9e1d2}
+.task-actions{gap:7px}
+.task-actions button,.pin-row button{border-radius:9px}
+.task-actions .order-btn{border-color:#5c492b}
+.task-form{gap:10px}
+footer{padding:28px 10px;color:#968b78;font-weight:700;letter-spacing:2.2px}
+button{touch-action:manipulation}
+button:focus-visible,.task:focus-visible{outline:2px solid #f0ce86;outline-offset:3px}
+@media(max-width:600px){
+ .shell{width:calc(100% - 20px);padding:15px 0 18px}
+ .brand{gap:13px;padding:7px 1px 17px;margin-bottom:18px}
+ .brand .mark{width:62px;height:62px;border-radius:13px}
+ .brand h1{font-size:24px;letter-spacing:-.7px}
+ .brand .muted{font-size:12px;margin-top:5px}
+ .panel{padding:17px;border-radius:15px}
+ .login-panel{padding:19px}
+ .topbar{padding:13px 14px}
+ .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .navbtn{min-width:0;padding:11px 8px;font-size:12px}
+ .section-head{gap:13px}
+ .section-actions{grid-template-columns:minmax(0,1fr) auto}
+ .section-actions input{min-width:0}
+ .refresh-btn{font-size:12px;padding:9px 10px}
+ .task{padding:13px 12px;gap:10px;min-height:55px}
+ .task .taskname{font-size:13px}
+ .task .task-meta{font-size:10px}
+ .progress-line{display:grid;gap:6px}
+ .rank{grid-template-columns:38px minmax(0,1fr) auto;padding:11px 10px;gap:9px}
+ .ranknum{width:31px;height:31px}
+ .score{font-size:13px}
+ .task-form{grid-template-columns:minmax(0,1fr) 72px}
+ .task-form .inline{grid-column:1}
+ .task-form button{grid-column:2;grid-row:2}
+ .pin-row{grid-template-columns:minmax(0,1fr) 105px auto;gap:7px}
+ .pin-row input{min-width:0;font-size:12px}
+ .pin-row button{padding:9px 10px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
