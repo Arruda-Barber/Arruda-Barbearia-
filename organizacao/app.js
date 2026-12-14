@@ -52,7 +52,7 @@ async function loadDay(){
   $("taskList").innerHTML="";
   (items||[]).forEach(item=>{
     const row=document.createElement("label");row.className="task"+(item.completed?" done":"");
-    const cb=document.createElement("input");cb.type="checkbox";cb.checked=item.completed;cb.disabled=!!daily.submitted_at;
+    const cb=document.createElement("input");cb.type="checkbox";cb.checked=item.completed;cb.disabled=!!item.completed || !!daily.submitted_at;
     cb.addEventListener("change",async()=>{try{await api("item_toggle",{item_id:item.id,completed:cb.checked});row.classList.toggle("done",cb.checked);cb.disabled=cb.checked;await loadDay();}catch(e){cb.checked=!cb.checked;msg("dayMessage",e.message,true);}});
     const name=document.createElement("span");name.className="taskname";name.textContent=item.title_snapshot+(item.is_optional?" (opcional)":"");
     const meta=document.createElement("small");meta.className="task-meta";meta.textContent=item.completed?(item.completed_by_name?"Concluída por "+item.completed_by_name:"Concluída"):(item.points_snapshot+" pts");
