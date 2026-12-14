@@ -43,7 +43,7 @@ async function openPage(page){
     if(page==="acessos") await loadPins();
   }catch(e){msg(page==="checklist"?"dayMessage":"drawMessage",e.message,true);}
 }
-$("dayDate").addEventListener("change",()=>loadDay().catch(e=>msg("dayMessage",e.message,true)));
+$("dayDate").addEventListener("change",()=>loadDay().catch(e=>msg("dayMessage",e.message,true)));\n$("refreshPageBtn").addEventListener("click",()=>{const btn=$("refreshPageBtn");btn.disabled=true;btn.innerHTML="<span aria-hidden=\\"true\\">↻</span> Atualizando...";window.location.reload();});
 async function loadDay(){
   msg("dayMessage","");
   $("confirmationResult").textContent="";
