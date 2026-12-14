@@ -19,3 +19,10 @@
  .task{align-items:flex-start}
  .task .task-meta{white-space:normal;text-align:right}
 }
+
+/* Campo de data responsivo e acessível a todos os profissionais */
+@media(max-width:560px){
+  #page-checklist .section-head{align-items:stretch}
+  #page-checklist .section-head>div{width:100%}
+  #dayDate{display:block;width:100%;max-width:100%;min-width:0;flex:0 1 auto}
+}
