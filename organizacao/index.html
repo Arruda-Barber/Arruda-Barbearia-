@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <title>Arruda Barber | Organização e Desempenho</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <div class="mark">AB</div>
+      <div><p class="eyebrow">ARRUDA BARBER</p><h1>Organização <span>&</span> Desempenho</h1><p class="muted">Rotina, responsabilidade e evolução.</p></div>
+    </header>
+    <section id="loginView" class="panel login-panel">
+      <div class="tabs"><button class="tab active" data-role="staff">Profissional</button><button class="tab" data-role="admin">Administrador</button></div>
+      <div id="staffLogin">
+        <label for="staffName">Seu nome</label><select id="staffName"><option value="Arruda">Arruda</option><option value="Felipe">Felipe</option><option value="Thalita">Thalita</option></select>
+        <label for="staffPin">PIN individual</label><input id="staffPin" type="password" inputmode="numeric" maxlength="8" placeholder="Digite seu PIN">
+      </div>
+      <div id="adminLogin" class="hidden">
+        <p id="setupHint" class="muted">Acesso administrativo</p>
+        <label for="adminPin" id="adminPinLabel">PIN do administrador</label><input id="adminPin" type="password" inputmode="numeric" maxlength="8" placeholder="4 a 8 números">
+        <label for="adminPin2" id="adminPin2Label" class="hidden">Confirme o PIN</label><input id="adminPin2" class="hidden" type="password" inputmode="numeric" maxlength="8" placeholder="Repita o PIN">
+      </div>
+      <button id="loginBtn" class="primary full">Entrar</button>
+      <p id="loginMessage" class="message" role="status"></p>
+      <p class="tiny">Os dados ficam salvos no sistema da Arruda Barber.</p>
+    </section>
+
+    <section id="appView" class="hidden">
+      <div class="topbar"><div><span class="eyebrow">ÁREA DE ACESSO</span><h2 id="welcome">Olá!</h2></div><button id="logoutBtn" class="ghost">Sair</button></div>
+      <nav id="nav" class="nav"><button class="navbtn active" data-page="checklist">Checklist</button><button class="navbtn admin-only hidden" data-page="painel">Desempenho</button><button class="navbtn admin-only hidden" data-page="escala">Escala</button><button class="navbtn admin-only hidden" data-page="tarefas">Tarefas</button><button class="navbtn admin-only hidden" data-page="acessos">PINs</button></nav>
+
+      <section id="page-checklist" class="page panel">
+        <div class="section-head"><div><p class="eyebrow">ROTINA DO DIA</p><h2>Checklist diário</h2></div><input id="dayDate" type="date"></div>
+        <p id="assignedTo" class="notice"></p>
+        <div id="taskList" class="task-list"></div>
+        <div class="check-footer"><span id="progress">0 de 0 concluídas</span><button id="finishDay" class="primary">Finalizar checklist</button></div>
+        <p id="dayMessage" class="message"></p>
+      </section>
+
+      <section id="page-painel" class="page panel hidden">
+        <div class="section-head"><div><p class="eyebrow">RESULTADOS</p><h2>Desempenho mensal</h2></div><input id="dashMonth" type="month"></div>
+        <div id="ranking" class="ranking"></div>
+        <p class="tiny">Pontuação calculada pelas tarefas concluídas. O sorteio considera até os 3 melhores, desde que tenham pelo menos 80% da pontuação do líder.</p>
+        <button id="drawBtn" class="primary">Realizar sorteio do mês</button><p id="drawMessage" class="message"></p>
+        <h3>Histórico de sorteios</h3><div id="drawHistory"></div>
+      </section>
+
+      <section id="page-escala" class="page panel hidden">
+        <div class="section-head"><div><p class="eyebrow">RESPONSÁVEL DO DIA</p><h2>Escala mensal</h2></div><input id="scheduleMonth" type="month"></div>
+        <p class="muted">Defina um único responsável por dia. A escala pode ser alterada sempre que necessário.</p><div id="scheduleList" class="schedule-list"></div>
+      </section>
+
+      <section id="page-tarefas" class="page panel hidden">
+        <p class="eyebrow">CONFIGURAÇÃO</p><h2>Tarefas do checklist</h2>
+        <form id="taskForm" class="task-form"><input id="taskTitle" placeholder="Nome da tarefa" required maxlength="100"><input id="taskPoints" type="number" min="0" max="100" value="1" aria-label="Pontos"><label class="inline"><input id="taskOptional" type="checkbox"> Opcional</label><button class="primary">Adicionar</button></form>
+        <div id="adminTaskList" class="admin-task-list"></div>
+      </section>
+
+      <section id="page-acessos" class="page panel hidden">
+        <p class="eyebrow">ACESSO INDIVIDUAL</p><h2>PIN dos profissionais</h2><p class="muted">Cadastre ou altere o PIN de cada profissional. O PIN não aparece depois de salvo.</p><div id="pinList" class="pin-list"></div>
+      </section>
+    </section>
+    <footer>ARRUDA BARBER <span>•</span> Organização e Desempenho</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
