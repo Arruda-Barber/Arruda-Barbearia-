@@ -239,3 +239,19 @@ footer{letter-spacing:2.8px}
 .motivation-card h3{margin:0 0 6px;color:#f1d99f;font-size:17px;letter-spacing:-.25px}
 .motivation-card p{margin:0;color:#d2c8b5;font-size:13px;line-height:1.6}
 @media(max-width:700px){.motivation-card{padding:15px}.motivation-card h3{font-size:16px}}
+
+/* Mural diário de motivação */
+
+.daily-message-card{margin:0 0 18px;border:1px solid #80663b;border-radius:14px;overflow:hidden;background:linear-gradient(115deg,#302617 0%,#1d1912 60%,#14120e 100%);box-shadow:inset 3px 0 #d8b66e,0 10px 24px #0004}
+.daily-message-display,.daily-message-composer{padding:17px 19px 16px 22px}
+.daily-label{display:block;margin-bottom:7px;color:#d8b66e;font-size:9px;font-weight:900;letter-spacing:2.6px}
+.daily-message-display p{margin:0 0 8px;color:#f5e5c2;font-size:clamp(16px,2.5vw,20px);font-weight:750;line-height:1.4;letter-spacing:-.25px}
+.daily-message-display small{color:#b8aa90;font-size:11px}
+.daily-message-composer>p{margin:0 0 10px;color:#d1c6b2;font-size:13px}
+.daily-message-composer textarea{display:block;width:100%;min-height:70px;resize:vertical;padding:11px 12px;border:1px solid #625137;border-radius:10px;background:#11100d;color:#f4f0e7;font:inherit;outline:none}
+.daily-message-composer textarea:focus{border-color:#d8b66e;box-shadow:0 0 0 3px #d8b66e20}
+.daily-message-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.daily-message-actions small{max-width:390px;color:#a69f91;font-size:10px;line-height:1.45}
+.daily-message-actions .primary{flex:none}
+.daily-message-composer .message{margin:7px 0 0}
+@media(max-width:700px){.daily-message-display,.daily-message-composer{padding:15px 14px 14px 18px}.daily-message-actions{align-items:stretch;flex-direction:column}.daily-message-actions .primary{width:100%}}
