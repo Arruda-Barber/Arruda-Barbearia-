@@ -45,11 +45,45 @@ async function openPage(page){
 }
 $("dayDate").addEventListener("change",()=>loadDay().catch(e=>msg("dayMessage",e.message,true)));
 $("refreshPageBtn").addEventListener("click",()=>{const btn=$("refreshPageBtn");btn.disabled=true;btn.innerHTML='<span aria-hidden="true">↻</span> Atualizando...';window.location.reload();});
+async function loadDailyMotivation(workDate){
+  const card=$("dailyMessageCard"),display=$("dailyMessageDisplay"),composer=$("dailyMessageComposer");
+  card.classList.remove("hidden");display.classList.add("hidden");composer.classList.add("hidden");
+  $("dailyMessageStatus").textContent="";
+  const result=await api("motivation_get",{work_date:workDate});
+  if(result.message){
+    display.classList.remove("hidden");
+    $("dailyMessageText").textContent="\u201c"+result.message.message+"\u201d";
+    $("dailyMessageAuthor").textContent="\u2014 "+(result.message.arruda_org_staff?.name||"Equipe Arruda Barber");
+  }else if(currentRole==="staff"){
+    composer.classList.remove("hidden");
+  }else{
+    display.classList.remove("hidden");
+    $("dailyMessageText").textContent="A primeira pessoa da equipe ainda pode deixar a mensagem de hoje.";
+    $("dailyMessageAuthor").textContent="Aguardando a primeira mensagem";
+  }
+}
+$("publishDailyMessageBtn").addEventListener("click",async()=>{
+  const message=$("dailyMessageInput").value.trim();
+  if(message.length<3){msg("dailyMessageStatus","Escreva uma frase com pelo menos 3 caracteres.",true);return;}
+  const btn=$("publishDailyMessageBtn");btn.disabled=true;btn.textContent="Publicando...";
+  try{
+    await api("motivation_set",{work_date:$("dayDate").value||today(),message});
+    $("dailyMessageInput").value="";
+    await loadDailyMotivation($("dayDate").value||today());
+    msg("dailyMessageStatus","Mensagem publicada para toda a equipe!");
+  }catch(e){
+    await loadDailyMotivation($("dayDate").value||today()).catch(()=>{});
+    msg("dailyMessageStatus",e.message,true);
+  }finally{btn.disabled=false;btn.textContent="Publicar mensagem";}
+});
+
 async function loadDay(){
   msg("dayMessage","");
   $("confirmationResult").textContent="";
   $("completionMotivation").classList.add("hidden");
-  const data=await api("day_get",{work_date:$("dayDate").value||today()});
+  const selectedDate=$("dayDate").value||today();
+  const data=await api("day_get",{work_date:selectedDate});
+  await loadDailyMotivation(selectedDate);
   const {items}=data;
   $("taskList").innerHTML="";
   (items||[]).forEach(item=>{
