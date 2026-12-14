@@ -31,12 +31,12 @@
 
     <section id="appView" class="hidden">
       <div id="topbar" class="topbar"><div><span class="eyebrow">ÁREA DE ACESSO</span><h2 id="welcome">Olá!</h2></div><button id="logoutBtn" class="ghost">Sair</button></div>
-      <nav id="nav" class="nav"><button class="navbtn active" data-page="checklist">Checklist</button><button class="navbtn admin-only hidden" data-page="painel">Desempenho</button><button class="navbtn admin-only hidden" data-page="escala">Escala</button><button class="navbtn admin-only hidden" data-page="tarefas">Tarefas</button><button class="navbtn admin-only hidden" data-page="acessos">PINs</button></nav>
+      <nav id="nav" class="nav"><button class="navbtn active" data-page="checklist">Tarefas</button><button class="navbtn admin-only hidden" data-page="painel">Desempenho</button><button class="navbtn admin-only hidden" data-page="tarefas">Tarefas</button><button class="navbtn admin-only hidden" data-page="acessos">PINs</button></nav>
 
       <section id="page-checklist" class="page panel">
-        <div class="section-head"><div><p class="eyebrow">ROTINA DO DIA</p><h2>Checklist diário</h2></div><input id="dayDate" type="date"></div>
+        <div class="section-head"><div><p class="eyebrow">TAREFAS COMPARTILHADAS</p><h2>Tarefas do dia</h2></div><input id="dayDate" type="date"></div>
         <div id="taskList" class="task-list"></div>
-        <div class="check-footer"><span id="progress">0 de 0 concluídas</span><span>As tarefas pendentes continuam disponíveis para os próximos profissionais.</span></div>
+        <div class="check-footer"><span id="progress">0 de 0 concluídas</span><span>Todos podem concluir tarefas pendentes. Cada conclusão soma pontos ao profissional que a realizou.</span></div>
         <p id="dayMessage" class="message"></p>
       </section>
 
@@ -50,11 +50,11 @@
 
       <section id="page-escala" class="page panel hidden">
         <div class="section-head"><div><p class="eyebrow">RESPONSÁVEL DO DIA</p><h2>Escala mensal</h2></div><input id="scheduleMonth" type="month"></div>
-        <p class="muted">Defina um único responsável por dia. A escala pode ser alterada sempre que necessário.</p><div id="scheduleList" class="schedule-list"></div>
+        <p class="muted">As tarefas não pertencem a um profissional específico. Todos podem realizar as tarefas pendentes.</p><div id="scheduleList" class="schedule-list"></div>
       </section>
 
       <section id="page-tarefas" class="page panel hidden">
-        <p class="eyebrow">CONFIGURAÇÃO</p><h2>Tarefas do checklist</h2>
+        <p class="eyebrow">CONFIGURAÇÃO</p><h2>Gerenciar tarefas</h2>
         <form id="taskForm" class="task-form"><input id="taskTitle" placeholder="Nome da tarefa" required maxlength="100"><input id="taskPoints" type="number" min="0" max="100" value="1" aria-label="Pontos"><label class="inline"><input id="taskOptional" type="checkbox"> Opcional</label><button class="primary">Adicionar</button></form>
         <div id="adminTaskList" class="admin-task-list"></div>
       </section>
