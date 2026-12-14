@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#090909">
   <meta name="description" content="Painel interno Arruda Barber para organização diária, tarefas compartilhadas e desempenho da equipe.">
   <title>ARRUDA BARBER | Gestão da Equipe</title>
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
   <main class="shell">
@@ -37,7 +37,7 @@
       <section id="page-checklist" class="page panel">
         <div class="section-head"><div><p class="eyebrow">TAREFAS COMPARTILHADAS</p><h2>Tarefas do dia</h2><p class="section-subtitle">Organização diária da equipe</p></div><div class="section-actions"><input id="dayDate" type="date"><button id="refreshPageBtn" class="refresh-btn" type="button" aria-label="Atualizar página"><span aria-hidden="true">↻</span> Atualizar</button></div></div>
         <div id="taskList" class="task-list"></div>
-        <div class="check-footer"><div class="progress-line"><strong id="progress">0 de 0 concluídas</strong><span>Marque as tarefas que você realizou. A pontuação só será registrada após a confirmação.</span></div><button id="confirmTasksBtn" class="primary full confirm-tasks" disabled>Confirmar tarefas concluídas</button><p id="confirmationResult" class="confirmation-result" role="status"></p></div>
+        <div class="check-footer"><div class="progress-line"><strong id="progress">0 de 0 concluídas</strong><span>Marque as tarefas que você realizou. A pontuação só será registrada após a confirmação.</span></div><button id="confirmTasksBtn" class="primary full confirm-tasks" disabled>Confirmar tarefas concluídas</button><p id="confirmationResult" class="confirmation-result" role="status"></p><div id="completionMotivation" class="motivation-card hidden" role="status" aria-live="polite"><span class="motivation-kicker">ATITUDE ARRUDA BARBER</span><h3 id="motivationTitle">Disciplina constrói resultados.</h3><p id="motivationText">Cada tarefa concluída fortalece a equipe.</p></div></div>
         <p id="dayMessage" class="message"></p>
       </section>
 
@@ -66,6 +66,6 @@
     </section>
     <footer>ARRUDA BARBER <span>•</span> Organização e Desempenho</footer>
   </main>
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>
