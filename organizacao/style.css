@@ -207,3 +207,76 @@ button:focus-visible,.task:focus-visible{outline:2px solid #f0ce86;outline-offse
  .pin-row button{padding:9px 10px;font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* V2 — acabamento executivo e consistência visual */
+:root{--gold:#e9c77f;--gold-soft:#c6a45e;--ink:#0b0b0a;--card:#171613;--stroke:#39352d}
+html{scroll-behavior:smooth}
+body{
+ background:
+  linear-gradient(180deg,#0a0908 0%,#10100e 42%,#090909 100%);
+ background-attachment:fixed;
+}
+.shell{width:min(1080px,calc(100% - 40px));padding-top:34px}
+.brand{align-items:center;gap:20px;margin-bottom:30px;padding:12px 4px 24px}
+.brand .mark{width:84px;height:84px;border-radius:18px;border:1px solid #9e7c42;box-shadow:0 12px 32px #0009,0 0 0 5px #d7b36a0a}
+.brand h1{font-size:clamp(28px,4vw,39px);line-height:1.08}
+.brand .eyebrow{font-size:10px;letter-spacing:4px}
+.brand .muted{font-size:14px;letter-spacing:.02em}
+#appView{animation:arrudaEnter .32s ease-out}
+@keyframes arrudaEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.panel{border-radius:20px;padding:28px;background:linear-gradient(150deg,#1e1c18 0%,#151411 60%,#11100e 100%);border-color:#4a4030}
+.login-panel{padding:30px}
+.topbar{position:relative;overflow:hidden;padding:20px 22px;border-radius:17px;background:linear-gradient(105deg,#262015 0%,#171510 55%,#12110f 100%)}
+.topbar:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(#f3d99d,#a77b36)}
+.topbar:after{content:"ÁREA RESTRITA";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:9px;letter-spacing:2px;color:#8e8066;font-weight:800}
+.topbar>div{position:relative;z-index:1}
+.topbar .ghost{position:relative;z-index:1}
+.nav{position:sticky;top:0;z-index:5;padding:10px 0 14px;background:linear-gradient(#0c0b0af5,#0c0b0ae8);backdrop-filter:blur(12px)}
+.navbtn{min-height:46px;letter-spacing:.015em}
+.navbtn.active{box-shadow:inset 0 1px #fff1,0 7px 18px #0006}
+.section-head{padding-bottom:17px;border-bottom:1px solid #ffffff0c}
+.section-head .eyebrow{letter-spacing:2.5px}
+.section-head h2{margin-bottom:3px}
+.section-subtitle{font-size:13px;line-height:1.5}
+.section-actions input{min-height:44px}
+.refresh-btn{min-height:44px}
+.task{position:relative;overflow:hidden}
+.task.selected:before,.task.done:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:#d6b36c}
+.task.done:before{background:#82976a}
+.task .taskname{line-height:1.35}
+.task .task-meta{font-variant-numeric:tabular-nums}
+.progress-line strong{font-variant-numeric:tabular-nums}
+.confirm-tasks{letter-spacing:.02em}
+.rank{position:relative;overflow:hidden}
+.rank:first-child:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:#e6c47d}
+.ranknum{font-size:15px}
+.schedule-row select,.pin-row input{background-color:#100f0d}
+#page-tarefas .task-form{padding:16px;border:1px solid #3d3528;border-radius:14px;background:#100f0d}
+#page-acessos .muted{max-width:650px;line-height:1.6}
+.message{padding:5px 0}
+footer{border-top:1px solid #ffffff0b;margin-top:10px}
+@media(min-width:900px){
+ .page{padding:30px}
+ .task-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #page-checklist .section-head{align-items:center}
+}
+@media(max-width:600px){
+ .shell{width:calc(100% - 22px);padding-top:16px}
+ .brand{gap:13px;margin-bottom:19px;padding:5px 1px 17px}
+ .brand .mark{width:64px;height:64px;border-radius:14px}
+ .brand h1{font-size:24px}
+ .brand .eyebrow{letter-spacing:2.5px}
+ .panel{padding:17px;border-radius:15px}
+ .login-panel{padding:20px}
+ .topbar{padding:15px 14px}
+ .topbar:after{display:none}
+ .nav{top:0;gap:7px}
+ .navbtn{min-height:43px}
+ .page{padding:17px}
+ #page-checklist .task-list{grid-template-columns:1fr}
+ #page-tarefas .task-form{padding:12px}
+}
+@media(hover:none){
+ .task:not(.done):hover,.primary:hover{transform:none}
+}
