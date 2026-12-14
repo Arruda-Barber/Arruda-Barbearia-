@@ -46,21 +46,84 @@ async function openPage(page){
 $("dayDate").addEventListener("change",()=>loadDay().catch(e=>msg("dayMessage",e.message,true)));
 async function loadDay(){
   msg("dayMessage","");
+  $("confirmationResult").textContent="";
   const data=await api("day_get",{work_date:$("dayDate").value||today()});
-  const {daily,items}=data;
-
+  const {items}=data;
   $("taskList").innerHTML="";
   (items||[]).forEach(item=>{
-    const row=document.createElement("label");row.className="task"+(item.completed?" done":"");
-    const cb=document.createElement("input");cb.type="checkbox";cb.checked=item.completed;cb.disabled=!!item.completed;
-    cb.addEventListener("change",async()=>{try{await api("item_toggle",{item_id:item.id,completed:cb.checked});row.classList.toggle("done",cb.checked);cb.disabled=cb.checked;await loadDay();}catch(e){cb.checked=!cb.checked;msg("dayMessage",e.message,true);}});
-    const name=document.createElement("span");name.className="taskname";name.textContent=item.title_snapshot+(item.is_optional?" (opcional)":"");
-    const meta=document.createElement("small");meta.className="task-meta";meta.textContent=item.completed?(item.completed_by_name?"Concluída por "+item.completed_by_name:"Concluída"):(item.points_snapshot+" pts");
-    row.append(cb,name,meta);$("taskList").append(row);
+    const row=document.createElement("div");
+    row.className="task"+(item.completed?" done":"");
+    row.dataset.itemId=item.id;
+    row.setAttribute("role","checkbox");
+    row.setAttribute("aria-checked",String(!!item.completed));
+    row.tabIndex=item.completed?-1:0;
+    const cb=document.createElement("input");
+    cb.type="checkbox";cb.checked=!!item.completed;cb.disabled=!!item.completed;
+    const name=document.createElement("span");
+    name.className="taskname";
+    name.textContent=item.title_snapshot+(item.is_optional?" (opcional)":"");
+    const meta=document.createElement("small");
+    meta.className="task-meta";
+    meta.textContent=item.completed
+      ? (item.completed_by_name?"Concluída por "+item.completed_by_name:"Concluída")
+      : (item.points_snapshot+" pts");
+    const syncSelection=()=>{
+      row.classList.toggle("selected",cb.checked&&!item.completed);
+      row.setAttribute("aria-checked",String(cb.checked));
+      updateProgress();
+    };
+    cb.addEventListener("change",syncSelection);
+    row.addEventListener("click",e=>{
+      if(item.completed||e.target===cb)return;
+      cb.checked=!cb.checked;syncSelection();
+    });
+    row.addEventListener("keydown",e=>{
+      if(item.completed||!(e.key==="Enter"||e.key===" "))return;
+      e.preventDefault();cb.checked=!cb.checked;syncSelection();
+    });
+    row.append(cb,name,meta);
+    $("taskList").append(row);
   });
   updateProgress();
 }
-function updateProgress(){const all=[...$("taskList").querySelectorAll('input[type="checkbox"]')];const done=all.filter(x=>x.checked).length;$("progress").textContent=done+" de "+all.length+" concluídas";}
+function updateProgress(){
+  const all=[...$("taskList").querySelectorAll('input[type="checkbox"]')];
+  const done=all.filter(x=>x.checked).length;
+  const total=all.length;
+  $("progress").textContent=done+" de "+total+" selecionadas";
+  $("confirmTasksBtn").disabled=done===0;
+  $("confirmTasksBtn").textContent=done===1?"Confirmar 1 tarefa concluída":"Confirmar "+done+" tarefas concluídas";
+}
+$("confirmTasksBtn").addEventListener("click",async()=>{
+  const rows=[...$("taskList").querySelectorAll(".task")];
+  const pending=rows.filter(row=>{
+    const cb=row.querySelector('input[type="checkbox"]');
+    return cb&&!cb.disabled&&cb.checked;
+  });
+  if(!pending.length)return;
+  const points=pending.reduce((sum,row)=>{
+    const text=row.querySelector(".task-meta")?.textContent||"";
+    return sum+(Number.parseInt(text,10)||0);
+  },0);
+  $("confirmTasksBtn").disabled=true;
+  $("confirmTasksBtn").textContent="Confirmando...";
+  try{
+    for(const row of pending){
+      const itemId=row.dataset.itemId;
+      if(!itemId)throw new Error("Não foi possível identificar uma tarefa selecionada.");
+      await api("item_toggle",{item_id:itemId,completed:true});
+    }
+    await loadDay();
+    $("confirmationResult").textContent=currentRole==="staff"
+      ? "Tarefas concluídas! Você adquiriu "+points+" pontos."
+      : "Tarefas concluídas! Pontuação registrada para o profissional que executou.";
+  }catch(e){
+    await loadDay().catch(()=>{});
+    msg("dayMessage",e.message,true);
+  }finally{
+    updateProgress();
+  }
+});
 $("dashMonth").addEventListener("change",()=>loadDashboard().catch(e=>msg("drawMessage",e.message,true)));
 async function loadDashboard(){
   const data=await api("dashboard",{month:$("dashMonth").value||monthNow()});
@@ -83,11 +146,46 @@ async function loadSchedule(){
     row.append(info,select);$("scheduleList").append(row);
   }
 }
-async function loadAdminTasks(){
-  const data=await api("tasks");tasks=data.tasks||[];$("adminTaskList").innerHTML="";
-  tasks.forEach(t=>{const row=document.createElement("div");row.className="admin-task";const label=document.createElement("span");label.textContent=t.title+" · "+t.points+" pts"+(t.is_optional?" · opcional":"");const edit=document.createElement("button");edit.className="ghost";edit.textContent="Editar";edit.onclick=async()=>{const title=prompt("Nome da tarefa:",t.title);if(title===null)return;const points=prompt("Pontos:",t.points);if(points===null)return;try{await api("save_task",{id:t.id,title,points:Number(points),is_optional:t.is_optional,sort_order:t.sort_order});await loadAdminTasks();}catch(e){alert(e.message);}};const del=document.createElement("button");del.className="ghost";del.textContent="Excluir";del.onclick=async()=>{if(!confirm("Excluir esta tarefa dos próximos checklists?"))return;await api("delete_task",{id:t.id});await loadAdminTasks();};row.append(label,edit,del);$("adminTaskList").append(row);});
+async function moveTask(index,delta){
+  const next=index+delta;
+  if(next<0||next>=tasks.length)return;
+  const reordered=[...tasks];
+  [reordered[index],reordered[next]]=[reordered[next],reordered[index]];
+  try{
+    for(let i=0;i<reordered.length;i++){
+      const t=reordered[i];
+      await api("save_task",{id:t.id,title:t.title,points:t.points,is_optional:t.is_optional,sort_order:i+1});
+    }
+    await loadAdminTasks();
+    msg("dayMessage","Ordem das tarefas atualizada.");
+  }catch(e){alert(e.message);}
 }
-$("taskForm").addEventListener("submit",async e=>{e.preventDefault();try{await api("save_task",{title:$("taskTitle").value,points:Number($("taskPoints").value),is_optional:$("taskOptional").checked});$("taskTitle").value="";$("taskOptional").checked=false;await loadAdminTasks();}catch(err){alert(err.message);}});
+async function loadAdminTasks(){
+  const data=await api("tasks");
+  tasks=(data.tasks||[]).sort((a,b)=>Number(a.sort_order)-Number(b.sort_order));
+  $("adminTaskList").innerHTML="";
+  tasks.forEach((t,i)=>{
+    const row=document.createElement("div");row.className="admin-task";
+    const label=document.createElement("span");
+    label.className="admin-task-label";
+    label.textContent=(i+1)+". "+t.title+" · "+t.points+" pts"+(t.is_optional?" · opcional":"");
+    const actions=document.createElement("div");actions.className="task-actions";
+    const up=document.createElement("button");up.className="ghost order-btn";up.textContent="↑";up.title="Mover para cima";up.disabled=i===0;up.onclick=()=>moveTask(i,-1);
+    const down=document.createElement("button");down.className="ghost order-btn";down.textContent="↓";down.title="Mover para baixo";down.disabled=i===tasks.length-1;down.onclick=()=>moveTask(i,1);
+    const edit=document.createElement("button");edit.className="ghost";edit.textContent="Editar";
+    edit.onclick=async()=>{
+      const title=prompt("Nome da tarefa:",t.title);if(title===null)return;
+      if(!title.trim())return alert("Informe um nome para a tarefa.");
+      const points=prompt("Pontos:",t.points);if(points===null)return;
+      if(!Number.isFinite(Number(points))||Number(points)<0)return alert("Informe uma pontuação válida.");
+      try{await api("save_task",{id:t.id,title,points:Number(points),is_optional:t.is_optional,sort_order:t.sort_order});await loadAdminTasks();}catch(e){alert(e.message);}
+    };
+    const del=document.createElement("button");del.className="ghost";del.textContent="Excluir";
+    del.onclick=async()=>{if(!confirm("Excluir esta tarefa dos próximos checklists?"))return;try{await api("delete_task",{id:t.id});await loadAdminTasks();}catch(e){alert(e.message);}};
+    actions.append(up,down,edit,del);row.append(label,actions);$("adminTaskList").append(row);
+  });
+}
+$("taskForm").addEventListener("submit",async e=>{e.preventDefault();try{await api("save_task",{title:$("taskTitle").value,points:Number($("taskPoints").value),is_optional:$("taskOptional").checked,sort_order:Math.max(0,...tasks.map(t=>Number(t.sort_order)||0))+1});$("taskTitle").value="";$("taskOptional").checked=false;await loadAdminTasks();}catch(err){alert(err.message);}});
 async function loadPins(){const data=await api("staff_list");$("pinList").innerHTML="";data.staff.forEach(s=>{const row=document.createElement("div");row.className="pin-row";const label=document.createElement("strong");label.textContent=s.name;const input=document.createElement("input");input.type="password";input.inputMode="numeric";input.maxLength=8;input.placeholder="Novo PIN";const btn=document.createElement("button");btn.className="primary";btn.textContent="Salvar";btn.onclick=async()=>{try{await api("set_pin",{staff_id:s.id,pin:input.value});input.value="";input.placeholder="PIN atualizado";}catch(e){alert(e.message);}};row.append(label,input,btn);$("pinList").append(row);});}
 async function restoreSession(){
   if(!token)return;
