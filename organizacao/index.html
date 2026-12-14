@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#111111">
   <title>Arruda Barber | Organização e Desempenho</title>
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
   <main class="shell">
@@ -34,7 +34,7 @@
       <nav id="nav" class="nav"><button class="navbtn active" data-page="checklist">Tarefas</button><button class="navbtn admin-only hidden" data-page="painel">Desempenho</button><button class="navbtn admin-only hidden" data-page="tarefas">Tarefas</button><button class="navbtn admin-only hidden" data-page="acessos">PINs</button></nav>
 
       <section id="page-checklist" class="page panel">
-        <div class="section-head"><div><p class="eyebrow">TAREFAS COMPARTILHADAS</p><h2>Tarefas do dia</h2></div><input id="dayDate" type="date"></div>
+        <div class="section-head"><div><p class="eyebrow">TAREFAS COMPARTILHADAS</p><h2>Tarefas do dia</h2><p class="section-subtitle">Organização diária da equipe</p></div><div class="section-actions"><input id="dayDate" type="date"><button id="refreshPageBtn" class="refresh-btn" type="button" aria-label="Atualizar página"><span aria-hidden="true">↻</span> Atualizar</button></div></div>
         <div id="taskList" class="task-list"></div>
         <div class="check-footer"><div class="progress-line"><strong id="progress">0 de 0 concluídas</strong><span>Marque as tarefas que você realizou. A pontuação só será registrada após a confirmação.</span></div><button id="confirmTasksBtn" class="primary full confirm-tasks" disabled>Confirmar tarefas concluídas</button><p id="confirmationResult" class="confirmation-result" role="status"></p></div>
         <p id="dayMessage" class="message"></p>
@@ -65,6 +65,6 @@
     </section>
     <footer>ARRUDA BARBER <span>•</span> Organização e Desempenho</footer>
   </main>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
