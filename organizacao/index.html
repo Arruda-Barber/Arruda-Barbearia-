@@ -30,14 +30,13 @@
     </section>
 
     <section id="appView" class="hidden">
-      <div class="topbar"><div><span class="eyebrow">ÁREA DE ACESSO</span><h2 id="welcome">Olá!</h2></div><button id="logoutBtn" class="ghost">Sair</button></div>
+      <div id="topbar" class="topbar"><div><span class="eyebrow">ÁREA DE ACESSO</span><h2 id="welcome">Olá!</h2></div><button id="logoutBtn" class="ghost">Sair</button></div>
       <nav id="nav" class="nav"><button class="navbtn active" data-page="checklist">Checklist</button><button class="navbtn admin-only hidden" data-page="painel">Desempenho</button><button class="navbtn admin-only hidden" data-page="escala">Escala</button><button class="navbtn admin-only hidden" data-page="tarefas">Tarefas</button><button class="navbtn admin-only hidden" data-page="acessos">PINs</button></nav>
 
       <section id="page-checklist" class="page panel">
         <div class="section-head"><div><p class="eyebrow">ROTINA DO DIA</p><h2>Checklist diário</h2></div><input id="dayDate" type="date"></div>
-        <p id="assignedTo" class="notice"></p>
         <div id="taskList" class="task-list"></div>
-        <div class="check-footer"><span id="progress">0 de 0 concluídas</span><button id="finishDay" class="primary">Finalizar checklist</button></div>
+        <div class="check-footer"><span id="progress">0 de 0 concluídas</span><span>As tarefas pendentes continuam disponíveis para os próximos profissionais.</span></div>
         <p id="dayMessage" class="message"></p>
       </section>
 
