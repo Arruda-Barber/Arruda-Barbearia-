@@ -11,7 +11,7 @@ async function api(action, data = {}, auth = true) {
 }
 function msg(id, text, error=false){ $(id).textContent=text||""; $(id).style.color=error?"#ef8b7e":"#d4ad62"; }
 function showLogin(){ $("loginView").classList.remove("hidden"); $("appView").classList.add("hidden"); }
-function showApp(name){ $("loginView").classList.add("hidden"); $("appView").classList.remove("hidden"); $("welcome").textContent=name; document.querySelectorAll(".admin-only").forEach(x=>x.classList.toggle("hidden",currentRole!=="admin")); }
+function showApp(name){ $("loginView").classList.add("hidden"); $("appView").classList.remove("hidden"); $("welcome").textContent=name; document.querySelectorAll(".admin-only").forEach(x=>x.classList.toggle("hidden",currentRole!=="admin")); $("topbar").classList.toggle("hidden",currentRole!=="staff"); $("nav").classList.toggle("hidden",currentRole==="staff"); $("dayDate").disabled=currentRole==="staff"; }
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{role=btn.dataset.role;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));$("staffLogin").classList.toggle("hidden",role!=="staff");$("adminLogin").classList.toggle("hidden",role!=="admin");msg("loginMessage","");}));
 async function initLogin(){
   try { const s=await api("status",{},false); if(!s.setup_complete){ document.querySelector('[data-role="admin"]').textContent="Configurar administrador"; role="admin"; document.querySelector('[data-role="admin"]').click(); $("setupHint").textContent="Primeiro acesso: informe o código inicial e crie um PIN administrativo de 4 a 8 números."; $("setupKeyLabel").classList.remove("hidden"); $("setupKey").classList.remove("hidden"); $("adminPinLabel").textContent="Criar PIN"; $("adminPin2Label").classList.remove("hidden"); $("adminPin2").classList.remove("hidden"); $("loginBtn").textContent="Criar acesso administrativo"; $("loginBtn").dataset.setup="1"; } else { $("loginBtn").dataset.setup="0"; } } catch(e){msg("loginMessage","Não foi possível conectar ao sistema. Verifique sua internet.",true);}
@@ -48,20 +48,16 @@ async function loadDay(){
   msg("dayMessage","");
   const data=await api("day_get",{work_date:$("dayDate").value||today()});
   const {daily,items}=data;
-  const name=currentRole==="admin"?"responsável do dia":currentStaff;
-  $("assignedTo").textContent="Responsável: "+(currentRole==="admin"?"profissional escalado":name);
+
   $("taskList").innerHTML="";
   (items||[]).forEach(item=>{
     const row=document.createElement("label");row.className="task"+(item.completed?" done":"");
     const cb=document.createElement("input");cb.type="checkbox";cb.checked=item.completed;cb.disabled=!!daily.submitted_at;
-    cb.addEventListener("change",async()=>{try{await api("item_toggle",{item_id:item.id,completed:cb.checked});row.classList.toggle("done",cb.checked);updateProgress();}catch(e){cb.checked=!cb.checked;msg("dayMessage",e.message,true);}});
+    cb.addEventListener("change",async()=>{try{await api("item_toggle",{item_id:item.id,completed:cb.checked});row.classList.toggle("done",cb.checked);cb.disabled=cb.checked;await loadDay();}catch(e){cb.checked=!cb.checked;msg("dayMessage",e.message,true);}});
     const name=document.createElement("span");name.className="taskname";name.textContent=item.title_snapshot+(item.is_optional?" (opcional)":"");
-    const pts=document.createElement("small");pts.textContent=item.points_snapshot+" pts";
-    row.append(cb,name,pts);$("taskList").append(row);
+    const meta=document.createElement("small");meta.className="task-meta";meta.textContent=item.completed?(item.completed_by_name?"Concluída por "+item.completed_by_name:"Concluída"):(item.points_snapshot+" pts");
+    row.append(cb,name,meta);$("taskList").append(row);
   });
-  $("finishDay").disabled=!!daily.submitted_at;
-  $("finishDay").textContent=daily.submitted_at?"Checklist finalizado":"Finalizar checklist";
-  $("finishDay").onclick=async()=>{if(!confirm("Finalizar o checklist? Depois disso, as tarefas não poderão ser alteradas."))return;try{await api("day_submit",{daily_id:daily.id});msg("dayMessage","Checklist finalizado com sucesso!");await loadDay();}catch(e){msg("dayMessage",e.message,true);}};
   updateProgress();
 }
 function updateProgress(){const all=[...$("taskList").querySelectorAll('input[type="checkbox"]')];const done=all.filter(x=>x.checked).length;$("progress").textContent=done+" de "+all.length+" concluídas";}
