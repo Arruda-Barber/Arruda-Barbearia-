@@ -48,6 +48,7 @@ $("refreshPageBtn").addEventListener("click",()=>{const btn=$("refreshPageBtn");
 async function loadDay(){
   msg("dayMessage","");
   $("confirmationResult").textContent="";
+  $("completionMotivation").classList.add("hidden");
   const data=await api("day_get",{work_date:$("dayDate").value||today()});
   const {items}=data;
   $("taskList").innerHTML="";
@@ -118,6 +119,16 @@ $("confirmTasksBtn").addEventListener("click",async()=>{
     $("confirmationResult").textContent=currentRole==="staff"
       ? "Tarefas concluídas! Você adquiriu "+points+" pontos."
       : "Tarefas concluídas! Pontuação registrada para o profissional que executou.";
+    const messages=[
+      ["Disciplina é fazer o que precisa ser feito.","A excelência não acontece por acaso. Ela nasce da constância, da responsabilidade e do cuidado em cada detalhe."],
+      ["Um time forte cresce junto.","Quando cada um faz a sua parte e também apoia o próximo, todos avançam. O resultado é de toda a equipe."],
+      ["Pequenas atitudes criam grandes resultados.","Organização, compromisso e dedicação diária constroem uma barbearia cada vez melhor."],
+      ["Faça bem feito, mesmo quando ninguém está olhando.","Disciplina própria é manter o padrão por respeito ao trabalho, aos colegas e a cada cliente."]
+    ];
+    const encouragement=messages[Math.floor(Math.random()*messages.length)];
+    $("motivationTitle").textContent=encouragement[0];
+    $("motivationText").textContent=encouragement[1];
+    $("completionMotivation").classList.remove("hidden");
   }catch(e){
     await loadDay().catch(()=>{});
     msg("dayMessage",e.message,true);
