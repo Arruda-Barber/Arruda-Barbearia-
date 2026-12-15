@@ -218,3 +218,10 @@ tbody tr:hover{background:#ffffff06}
  #tab-bookings .bookings-panel .panel-head h3{font-size:18px}
  #tab-bookings .bookings-panel td{padding:14px 11px}
 }
+
+/* Ações em agendamentos e fluxo de caixa */
+#tab-bookings .bookings-panel td:last-child,#tab-cash td:last-child{min-width:190px}
+#tab-bookings .service-actions,#tab-cash .service-actions{gap:6px;flex-wrap:nowrap}
+#tab-bookings .service-actions .action,#tab-cash .service-actions .action{padding:8px 10px}
+#tab-cash .panel .table-wrap table{min-width:760px}
+@media(max-width:700px){#tab-bookings .service-actions,#tab-cash .service-actions{gap:5px}}
