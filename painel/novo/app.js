@@ -207,7 +207,7 @@ function renderServices(){
  const month=$("serviceMonth").value||currentMonth(),barber=$("serviceBarber").value,rows=byMonth(services,"service_date",month).filter(x=>!barber||x.barber===barber);
  $("servicesTable").innerHTML=rows.map(x=>'<tr><td>'+esc(x.service_date)+'</td><td>'+esc(x.client_name)+'</td><td>'+esc(x.service)+'</td><td>'+esc(x.barber)+'</td><td>'+esc(x.payment_method)+'</td><td class="amount">'+brl(x.amount)+'</td><td class="service-actions"><button class="action" data-edit-service="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-service="'+esc(x.id)+'">Excluir</button></td></tr>').join("")||emptyRow(7,"Nenhum serviço encontrado")
 }
-function renderMovements(){const month=$("cashMonth").value||currentMonth(),rows=movements.filter(x=>String(x.created_at||"").slice(0,7)===month);$("movementsTable").innerHTML=rows.map(x=>'<tr><td>'+new Date(x.created_at).toLocaleDateString("pt-BR")+'</td><td><span class="pill '+(x.type==="saida"?"cancelled":"")+'">'+(x.type==="saida"?"Despesa":"Entrada")+'</span></td><td>'+esc(x.description)+'</td><td>'+esc(x.barber)+'</td><td class="'+(x.type==="saida"?"":"amount")+'">'+(x.type==="saida"?"− ":"+ ")+brl(x.amount)+'</td></tr>').join("")||emptyRow(5,"Nenhuma movimentação neste mês")}
+function renderMovements(){const month=$("cashMonth").value||currentMonth(),rows=movements.filter(x=>String(x.created_at||"").slice(0,7)===month);$("movementsTable").innerHTML=rows.map(x=>'<tr><td>'+new Date(x.created_at).toLocaleDateString("pt-BR")+'</td><td><span class="pill '+(x.type==="saida"?"cancelled":"")+'">'+(x.type==="saida"?"Despesa":"Entrada")+'</span></td><td>'+esc(x.description)+'</td><td>'+esc(x.barber)+'</td><td class="'+(x.type==="saida"?"":"amount")+'">'+(x.type==="saida"?"− ":"+ ")+brl(x.amount)+'</td><td class="service-actions"><button class="action" data-edit-movement="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-movement="'+esc(x.id)+'">Excluir</button></td></tr>').join("")||emptyRow(6,"Nenhuma movimentação neste mês")}
 function renderBookings(){
   const from=$("bookingDate").value||today(),barber=$("bookingBarber").value;
   const booked=bookings.filter(x=>x.booking_date>=from&&x.status!=="cancelled"&&(!barber||x.barber===barber)).map(x=>{
@@ -219,7 +219,7 @@ function renderBookings(){
     date:x.service_date,time:"—",client:x.client_name,service:x.service,barber:x.barber,status:"Avulso",missed:false,done:true,id:x.id,walkin:true
   }));
   const rows=[...booked,...walkins].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
-  $("bookingsTable").innerHTML=rows.map(x=>'<tr class="'+(x.walkin?"walkin-row":"")+'"><td>'+esc(x.date)+' · '+esc(x.time)+'</td><td>'+esc(x.client)+'</td><td>'+esc(x.service)+'</td><td>'+esc(x.barber)+'</td><td><span class="pill '+(x.missed?"cancelled":x.walkin?"walkin-pill":"")+'">'+x.status+'</span></td><td>'+(x.done?'<span class="muted">Registrado</span>':x.missed?'<span class="muted">Não compareceu</span>':'<button class="action" data-complete="'+esc(x.id)+'">Concluir serviço</button>')+'</td></tr>').join("")||emptyRow(6,"Nenhum agendamento ou atendimento encontrado");
+  $("bookingsTable").innerHTML=rows.map(x=>'<tr class="'+(x.walkin?"walkin-row":"")+'"><td>'+esc(x.date)+' · '+esc(x.time)+'</td><td>'+esc(x.client)+'</td><td>'+esc(x.service)+'</td><td>'+esc(x.barber)+'</td><td><span class="pill '+(x.missed?"cancelled":x.walkin?"walkin-pill":"")+'">'+x.status+'</span></td><td>'+(x.walkin?'<span class="muted">Atendimento avulso</span>':'<div class="service-actions"><button class="action" data-edit-booking="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-booking="'+esc(x.id)+'">Excluir</button>'+(x.done?'<span class="muted">Registrado</span>':x.missed?'<span class="muted">Faltou</span>':'<button class="action" data-complete="'+esc(x.id)+'">Concluir serviço</button>')+'</div>')+'</td></tr>').join("")||emptyRow(6,"Nenhum agendamento ou atendimento encontrado");
 }
 async function completeBooking(id){
   const booking=bookings.find(x=>x.id===id);if(!booking)return;
@@ -289,7 +289,50 @@ $("servicesTable").addEventListener("click",async event=>{
   try{await api("delete-service-record",{serviceId:item.id});toast("Registro de serviço excluído.");await loadData()}catch(error){toast(error.message)}
  }
 });
-$("bookingsTable").addEventListener("click",event=>{const button=event.target.closest("[data-complete]");if(button)completeBooking(button.dataset.complete)});
+
+$("bookingsTable").addEventListener("click",async event=>{
+ const edit=event.target.closest("[data-edit-booking]"),del=event.target.closest("[data-delete-booking]"),complete=event.target.closest("[data-complete]");
+ if(edit){
+  const item=bookings.find(x=>x.id===edit.dataset.editBooking);if(!item)return;
+  const clientName=prompt("Nome do cliente:",item.client_name);if(clientName===null)return;
+  const service=prompt("Serviço:",item.service);if(service===null)return;
+  const barber=prompt("Profissional (Arruda, Felipe ou Thalita):",item.barber);if(barber===null)return;
+  const bookingDate=prompt("Data (AAAA-MM-DD):",item.booking_date);if(bookingDate===null)return;
+  const startTime=prompt("Horário inicial (HH:MM):",String(item.start_time||"").slice(0,5));if(startTime===null)return;
+  const oldStart=String(item.start_time||"00:00").slice(0,5),oldEnd=String(item.end_time||"00:30").slice(0,5);
+  const duration=(Number(oldEnd.slice(0,2))*60+Number(oldEnd.slice(3,5)))-(Number(oldStart.slice(0,2))*60+Number(oldStart.slice(3,5)));
+  const [hh,mm]=startTime.split(":").map(Number),endMinutes=hh*60+mm+Math.max(1,duration);
+  if(!Number.isFinite(endMinutes)||endMinutes>=1440){toast("Horário final inválido.");return}
+  const endTime=String(Math.floor(endMinutes/60)).padStart(2,"0")+":"+String(endMinutes%60).padStart(2,"0");
+  try{await api("update-booking",{bookingId:item.id,clientName:clientName.trim(),service:service.trim(),barber:barber.trim(),bookingDate,startTime,endTime});toast("Agendamento atualizado.");await loadData()}catch(error){toast(error.message)}
+ }
+ if(del){
+  const item=bookings.find(x=>x.id===del.dataset.deleteBooking);if(!item)return;
+  if(!confirm("Excluir este agendamento da agenda? Ele será marcado como cancelado. Se já houver serviço concluído, o registro financeiro será preservado."))return;
+  try{await api("delete-booking",{bookingId:item.id});toast("Agendamento removido da agenda.");await loadData()}catch(error){toast(error.message)}
+ }
+ if(complete)completeBooking(complete.dataset.complete);
+});
+$("movementsTable").addEventListener("click",async event=>{
+ const edit=event.target.closest("[data-edit-movement]"),del=event.target.closest("[data-delete-movement]");
+ if(edit){
+  const item=movements.find(x=>x.id===edit.dataset.editMovement);if(!item)return;
+  const typeRaw=prompt("Tipo: Entrada ou Despesa",item.type==="saida"?"Despesa":"Entrada");if(typeRaw===null)return;
+  const type=["despesa","saida"].includes(typeRaw.trim().toLowerCase())?"saida":["entrada"].includes(typeRaw.trim().toLowerCase())?"entrada":null;
+  if(!type){toast("Informe Entrada ou Despesa.");return}
+  const description=prompt("Descrição:",item.description);if(description===null)return;
+  const raw=prompt("Valor (R$):",String(item.amount));if(raw===null)return;
+  const amount=Number(raw.replace(",", "."));if(!Number.isFinite(amount)||amount<=0){toast("Informe um valor válido.");return}
+  const barber=prompt("Responsável: Arruda, Felipe, Thalita ou Barbearia",item.barber);if(barber===null)return;
+  try{await api("update-movement",{movementId:item.id,type,amount,description:description.trim(),barber:barber.trim()});toast("Movimentação atualizada.");await loadData()}catch(error){toast(error.message)}
+ }
+ if(del){
+  const item=movements.find(x=>x.id===del.dataset.deleteMovement);if(!item)return;
+  if(!confirm("Excluir esta movimentação do fluxo de caixa? O valor será retirado dos totais e relatórios."))return;
+  try{await api("delete-movement",{movementId:item.id});toast("Movimentação excluída.");await loadData()}catch(error){toast(error.message)}
+ }
+});
+
 $("todayLabel").textContent=new Date().toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});
 
 (async()=>{if(devicePin){try{await api("check");showApp();try{await loadData();}catch(loadError){toast("Painel aberto, mas houve erro ao carregar os dados: "+loadError.message);}return}catch(error){localStorage.removeItem(DEVICE_KEY);devicePin="";setMessage("pinMessage","Autorize novamente: "+error.message,true);}}showAuth();})();
