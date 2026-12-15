@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909">
 <title>Arruda Barber | Financeiro Novo</title>
-<link rel="stylesheet" href="./style.css?v=20261215-6">
+<link rel="stylesheet" href="./style.css?v=20261215-7">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1"></script>
-<script defer src="./app.js?v=20261215-6"></script>
+<script defer src="./app.js?v=20261215-7"></script>
 </head>
 <body>
 <div id="pinView" class="auth-shell">
@@ -123,8 +123,21 @@
 
       <section id="tab-bookings" class="tab hidden">
         <div class="section-heading"><div><p class="eyebrow">AGENDA INTEGRADA</p><h2>Agendamentos</h2><p class="muted">Registre o serviço depois que o atendimento for realizado.</p></div></div>
+        <section class="panel walkin-panel">
+          <div class="panel-head"><div><p class="eyebrow">ATENDIMENTO SEM RESERVA</p><h3>Novo atendimento avulso</h3><p class="muted">Cadastre na hora o cliente que chegou sem agendamento. O registro entra diretamente no faturamento do profissional.</p></div><span class="walkin-mark">＋</span></div>
+          <form id="walkinForm" class="walkin-form">
+            <label>Nome do cliente<input id="walkinClient" type="text" maxlength="100" placeholder="Nome do cliente" required></label>
+            <label>Serviço realizado<input id="walkinService" type="text" maxlength="120" placeholder="Ex.: Corte degradê" required></label>
+            <label>Serviços extras <small>(opcional, separados por vírgula)</small><input id="walkinExtras" type="text" placeholder="Ex.: Barba, sobrancelha"></label>
+            <label>Profissional<select id="walkinBarber" required><option>Arruda</option><option>Felipe</option><option>Thalita</option></select></label>
+            <label>Data do atendimento<input id="walkinDate" type="date" required></label>
+            <label>Valor total recebido (R$)<input id="walkinAmount" type="number" min="0.01" step="0.01" placeholder="0,00" required></label>
+            <label>Forma de pagamento<select id="walkinPayment" required><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select></label>
+            <button class="primary walkin-submit" type="submit">＋ Registrar atendimento</button>
+          </form>
+        </section>
         <div class="filters"><label>Data a partir de<input type="date" id="bookingDate"></label><label>Barbeiro<select id="bookingBarber"><option value="">Todos</option><option>Arruda</option><option>Felipe</option><option>Thalita</option></select></label></div>
-        <section class="panel"><div class="table-wrap"><table><thead><tr><th>DATA / HORA</th><th>CLIENTE</th><th>SERVIÇO</th><th>BARBEIRO</th><th>STATUS</th><th>AÇÃO</th></tr></thead><tbody id="bookingsTable"></tbody></table></div></section>
+        <section class="panel bookings-panel"><div class="panel-head"><div><p class="eyebrow">AGENDA</p><h3>Agendamentos registrados</h3><p class="muted">Acompanhe reservas e registre quando o atendimento for concluído.</p></div></div><div class="table-wrap"><table><thead><tr><th>DATA / HORA</th><th>CLIENTE</th><th>SERVIÇO</th><th>BARBEIRO</th><th>STATUS</th><th>AÇÃO</th></tr></thead><tbody id="bookingsTable"></tbody></table></div></section>
       </section>
       <p class="footer-note">ARRUDA BARBER · PAINEL ADMINISTRATIVO PRIVADO</p>
     </div>
