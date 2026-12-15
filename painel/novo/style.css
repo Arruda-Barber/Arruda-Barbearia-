@@ -180,3 +180,10 @@ tbody tr:hover{background:#ffffff06}
 /* Identificação discreta de atendimentos avulsos */
 .walkin-row{background:linear-gradient(90deg,#c7a66a0d,transparent 72%)}
 .walkin-pill{background:#c7a66a20!important;color:#e4c58e!important;border:1px solid #c7a66a55}
+
+/* Ações de manutenção dos registros de atendimento */
+.service-actions{white-space:nowrap;display:flex;gap:7px;align-items:center}
+.service-actions .action{min-width:68px;padding:8px 11px;font-size:11px}
+.danger-action{border-color:#b85e5e!important;color:#e6a0a0!important;background:#8d303018!important}
+.danger-action:hover{background:#9d3b3b30!important}
+@media(max-width:700px){.service-actions{gap:5px}.service-actions .action{min-width:58px;padding:7px 8px}}
