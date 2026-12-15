@@ -159,3 +159,20 @@ tbody tr:hover{background:#ffffff06}
  .auth-card{padding:30px 22px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Atendimento avulso — formulário executivo */
+.walkin-panel{position:relative;overflow:hidden;border-color:#d1ad7040;background:radial-gradient(ellipse at 100% 0%,#d1ad7014,transparent 38%),linear-gradient(145deg,#191b20,#101216);margin-top:20px}
+.walkin-panel:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#e0c18a,transparent)}
+.walkin-panel .panel-head{align-items:center}
+.walkin-panel .panel-head h3,.bookings-panel .panel-head h3{font-size:21px}
+.walkin-panel .panel-head .muted{max-width:680px;margin:7px 0 0;font-size:12px}
+.walkin-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #d1ad7050;border-radius:12px;color:var(--gold);font-size:25px;background:#d1ad7010;flex:0 0 auto}
+.walkin-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 16px;align-items:end}
+.walkin-form label{margin:0;font-weight:600;gap:7px}
+.walkin-form label small{font-size:10px;color:var(--muted);font-weight:400}
+.walkin-form input,.walkin-form select{min-height:44px}
+.walkin-submit{min-height:44px;white-space:nowrap;box-shadow:0 7px 22px #c7a66a20}
+.bookings-panel{margin-top:18px}
+.bookings-panel .panel-head{margin-bottom:10px}
+@media(max-width:1050px){.walkin-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.walkin-form{grid-template-columns:1fr;gap:11px}.walkin-panel .panel-head h3,.bookings-panel .panel-head h3{font-size:18px}.walkin-submit{width:100%}.walkin-mark{width:36px;height:36px}}
