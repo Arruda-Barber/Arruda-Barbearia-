@@ -225,3 +225,18 @@ tbody tr:hover{background:#ffffff06}
 #tab-bookings .service-actions .action,#tab-cash .service-actions .action{padding:8px 10px}
 #tab-cash .panel .table-wrap table{min-width:760px}
 @media(max-width:700px){#tab-bookings .service-actions,#tab-cash .service-actions{gap:5px}}
+
+
+/* Fluxo de caixa — janela Novo lançamento em dourado premium */
+#tab-cash > section.panel:has(#movementForm){position:relative;overflow:hidden;border:1px solid rgba(209,173,112,.72);background:radial-gradient(ellipse at 92% 0%,rgba(224,193,138,.18),transparent 42%),linear-gradient(135deg,#211b11 0%,#171510 46%,#111317 100%);box-shadow:0 16px 42px rgba(0,0,0,.38),inset 0 1px rgba(255,226,176,.12),0 0 0 1px rgba(209,173,112,.08)}
+#tab-cash > section.panel:has(#movementForm):before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#f0d39d,#c49a5b 58%,transparent)}
+#tab-cash > section.panel:has(#movementForm) .panel-head{padding-bottom:15px;border-bottom:1px solid rgba(209,173,112,.22)}
+#tab-cash > section.panel:has(#movementForm) .panel-head .eyebrow{color:#e3c48d}
+#tab-cash > section.panel:has(#movementForm) .panel-head h3{color:#f2d9aa;font-size:22px;letter-spacing:.2px}
+#tab-cash #movementForm label{color:#e1d2b7;font-weight:700;gap:9px}
+#tab-cash #movementForm input,#tab-cash #movementForm select{background:rgba(9,10,12,.78);border:1px solid rgba(209,173,112,.48);color:#fff8eb;min-height:43px;box-shadow:inset 0 1px rgba(255,255,255,.035)}
+#tab-cash #movementForm input::placeholder{color:#9d927f}
+#tab-cash #movementForm input:focus,#tab-cash #movementForm select:focus{border-color:#f0d39d;box-shadow:0 0 0 3px rgba(209,173,112,.14)}
+#tab-cash #movementForm .primary{color:#21180b;background:linear-gradient(135deg,#f0d39d 0%,#d1ad70 48%,#b98b4c 100%);border:1px solid #f2d7a4;min-height:43px;font-weight:800;box-shadow:0 7px 20px rgba(209,173,112,.22),inset 0 1px rgba(255,255,255,.38)}
+#tab-cash #movementForm .primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+@media(max-width:700px){#tab-cash > section.panel:has(#movementForm){padding:17px 14px}#tab-cash > section.panel:has(#movementForm) .panel-head h3{font-size:20px}}
