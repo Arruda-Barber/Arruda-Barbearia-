@@ -209,12 +209,17 @@ function renderBookings(){const from=$("bookingDate").value||today(),barber=$("b
 async function completeBooking(id){
   const booking=bookings.find(x=>x.id===id);if(!booking)return;
   const prices={"Corte degradê":35,"Corte infantil":35,"Corte degradê (navalhado)":40,"Corte social":35,"Cabelo e barba":55,"Cabelo, barba e sobrancelha":60,"Corte 2 pentes":25,"Corte 1 pente":20,"Pezinhos":15,"Sobrancelha":10,"Barba":25};
-  const raw=prompt("Valor recebido pelo serviço (R$):",prices[booking.service]||"");if(raw===null)return;
+  const extrasRaw=prompt("Serviços extras (opcional). Separe por vírgula. Ex.: Corte de cabelo, sobrancelha","");
+  if(extrasRaw===null)return;
+  const extras=extrasRaw.split(",").map(x=>x.trim()).filter(Boolean);
+  if(extras.some(x=>x.length>60)||extras.length>5){toast("Informe até 5 serviços extras, com no máximo 60 caracteres cada.");return}
+  const suggested=prices[booking.service]||"";
+  const raw=prompt("Valor TOTAL recebido (serviço + extras), em R$:",suggested);if(raw===null)return;
   const amount=Number(raw.replace(",","."));if(!Number.isFinite(amount)||amount<=0){toast("Informe um valor válido.");return}
   const method=prompt("Forma de pagamento: Pix, Cartão ou Dinheiro","Pix");if(!method)return;
   const normalized=method.trim().toLowerCase(),payment=normalized==="pix"?"Pix":normalized==="cartão"||normalized==="cartao"?"Cartão":normalized==="dinheiro"?"Dinheiro":null;
   if(!payment){toast("Use Pix, Cartão ou Dinheiro.");return}
-  try{await api("complete-booking",{bookingId:booking.id,amount,payment});toast("Serviço concluído e registrado!");await loadData()}catch(error){toast(error.message)}
+  try{await api("complete-booking",{bookingId:booking.id,amount,payment,extras});toast("Atendimento e serviços extras registrados!");await loadData()}catch(error){toast(error.message)}
 }
 
 $("pinForm").addEventListener("submit",async event=>{
