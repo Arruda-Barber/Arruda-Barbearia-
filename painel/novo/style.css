@@ -258,3 +258,64 @@ tbody tr:hover{background:#ffffff06}
 #tab-cash #movementForm input:focus,#tab-cash #movementForm select:focus{border-color:#fff0bd;box-shadow:0 0 0 3px #e5bf6c38,0 0 18px #d8ad5a55}
 #tab-cash #movementForm .primary{color:#241707;background:linear-gradient(135deg,#fff0bd 0%,#f0d48e 18%,#d5aa55 48%,#f2d58e 72%,#b98232 100%);border:1px solid #ffedb4;font-weight:900;letter-spacing:.25px;text-shadow:0 1px #fff6d7aa;box-shadow:0 0 0 1px #a9782d88,0 7px 22px #d6a64a55,inset 0 1px #fff9df}
 #tab-cash #movementForm .primary:hover{filter:brightness(1.13) saturate(1.12);box-shadow:0 0 0 1px #fff0bd,0 0 24px #e8c16d88,inset 0 1px #fff9df}
+
+
+/* GOLD SIGNATURE — acabamento dourado intenso */
+#tab-cash > section.panel:has(#movementForm){
+  border:2px solid #f4d58a;
+  background:
+    linear-gradient(112deg,rgba(255,236,184,.25),transparent 18%,rgba(218,170,83,.2) 48%,transparent 78%,rgba(255,224,151,.2)),
+    linear-gradient(135deg,#4a3518 0%,#35250f 38%,#241a0c 72%,#493116 100%);
+  box-shadow:0 0 0 1px #b9893d,0 0 18px #e4bd6a88,0 0 42px #c28b3455,0 18px 48px #000b,inset 0 1px #fff4d1,inset 0 0 40px #f0c66b24;
+}
+#tab-cash > section.panel:has(#movementForm):before{
+  width:9px;
+  background:linear-gradient(180deg,#fff8d9,#f4d58a 18%,#d6a747 52%,#fff0b8 78%,#a8732c);
+  box-shadow:0 0 18px #f2d58b;
+}
+#tab-cash > section.panel:has(#movementForm) .panel-head{
+  border-bottom:1px solid #f1d28a;
+  background:linear-gradient(90deg,#e6bd6920,#fff0b810,transparent);
+  padding:12px 12px 19px;
+  margin:-4px -4px 18px;
+}
+#tab-cash > section.panel:has(#movementForm) .panel-head .eyebrow{
+  color:#ffedbd;
+  text-shadow:0 0 10px #f1c96c,0 0 22px #d9a84e;
+}
+#tab-cash > section.panel:has(#movementForm) .panel-head h3{
+  color:#fff0c5;
+  text-shadow:0 2px 2px #6b4618,0 0 18px #d5a54b99;
+}
+#tab-cash #movementForm label{
+  color:#ffe6a8;
+  text-shadow:0 1px 10px #d8ad5a66;
+}
+#tab-cash #movementForm input,
+#tab-cash #movementForm select{
+  border:1.5px solid #e7c16d;
+  background:linear-gradient(180deg,#1b150b,#2b1e0d);
+  color:#fff4d8;
+  box-shadow:inset 0 1px #fff2c533,0 0 0 1px #d5a84b40,0 0 12px #c28b3422;
+}
+#tab-cash #movementForm input:hover,
+#tab-cash #movementForm select:hover{
+  border-color:#fff0bd;
+  box-shadow:0 0 0 1px #f3d68d,0 0 18px #e5bd6b66;
+}
+#tab-cash #movementForm input:focus,
+#tab-cash #movementForm select:focus{
+  border-color:#fff4d1;
+  box-shadow:0 0 0 3px #f0cf7b55,0 0 22px #e7bd6c88;
+}
+#tab-cash #movementForm .primary{
+  color:#281a07;
+  background:linear-gradient(120deg,#fff6d7 0%,#f8dfa0 14%,#e9c36e 30%,#bd8735 52%,#f5d78e 72%,#fff0bf 100%);
+  border:1px solid #fff1bd;
+  box-shadow:0 0 0 1px #a87932,0 0 14px #f0cc7b99,0 8px 24px #d4a34d88,inset 0 1px #fff;
+  font-weight:900;
+}
+#tab-cash #movementForm .primary:hover{
+  filter:brightness(1.16) saturate(1.15);
+  box-shadow:0 0 0 1px #fff2c5,0 0 28px #f1d38c,0 10px 28px #d4a34dcc,inset 0 1px #fff;
+}
