@@ -237,6 +237,20 @@ $("refreshBtn").addEventListener("click",async()=>{try{await loadData();toast("D
 ["monthFilter","serviceMonth","cashMonth"].forEach(id=>$(id).value=currentMonth());
 $("monthFilter").addEventListener("change",renderAll);$("serviceMonth").addEventListener("change",renderServices);$("serviceBarber").addEventListener("change",renderServices);$("cashMonth").addEventListener("change",renderMovements);
 $("bookingDate").value=currentMonth()+"-01";$("bookingDate").addEventListener("change",renderBookings);$("bookingBarber").addEventListener("change",renderBookings);
+$("walkinForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const name=$("walkinClient").value.trim(),service=$("walkinService").value.trim(),barber=$("walkinBarber").value,date=$("walkinDate").value,amount=Number($("walkinAmount").value),payment=$("walkinPayment").value;
+  const extras=$("walkinExtras").value.split(",").map(x=>x.trim()).filter(Boolean);
+  if(!name||!service||!date||!Number.isFinite(amount)||amount<=0){toast("Confira nome, serviço, data e valor.");return}
+  if(extras.length>5||extras.some(x=>x.length>60)){toast("Informe até 5 serviços extras, com no máximo 60 caracteres cada.");return}
+  try{
+    await api("add-walkin",{clientName:name,service,extras,barber,serviceDate:date,amount,payment});
+    event.target.reset();$("walkinDate").value=today();$("walkinBarber").value="Arruda";$("walkinPayment").value="Pix";
+    toast("Atendimento avulso registrado no financeiro.");
+    await loadData();
+  }catch(error){toast(error.message)}
+});
+$("walkinDate").value=today();
 $("movementForm").addEventListener("submit",async event=>{
   event.preventDefault();const amount=Number($("movAmount").value);if(!Number.isFinite(amount)||amount<=0)return;
   try{await api("add-movement",{type:$("movType").value,amount,description:$("movDescription").value.trim(),barber:$("movBarber").value});event.target.reset();$("movBarber").value="Arruda";toast("Lançamento salvo.");await loadData()}catch(error){toast(error.message)}
