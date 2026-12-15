@@ -240,3 +240,21 @@ tbody tr:hover{background:#ffffff06}
 #tab-cash #movementForm .primary{color:#21180b;background:linear-gradient(135deg,#f0d39d 0%,#d1ad70 48%,#b98b4c 100%);border:1px solid #f2d7a4;min-height:43px;font-weight:800;box-shadow:0 7px 20px rgba(209,173,112,.22),inset 0 1px rgba(255,255,255,.38)}
 #tab-cash #movementForm .primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
 @media(max-width:700px){#tab-cash > section.panel:has(#movementForm){padding:17px 14px}#tab-cash > section.panel:has(#movementForm) .panel-head h3{font-size:20px}}
+
+
+/* ARRUDA BARBER — edição GOLD MAX do painel Adicionar movimentação */
+#tab-cash > section.panel:has(#movementForm){
+  border:2px solid #e7c77f;
+  background:linear-gradient(118deg,rgba(255,231,173,.15),transparent 24%,rgba(214,168,83,.13) 72%,rgba(255,231,173,.2)),radial-gradient(ellipse at 50% -20%,#b8893c55,transparent 62%),linear-gradient(145deg,#302311 0%,#21190e 48%,#17130d 100%);
+  box-shadow:0 0 0 1px #f4d99a55,0 0 24px #d5a84b35,0 18px 48px #0009,inset 0 1px #fff1c966,inset 0 0 32px #c18b3420;
+}
+#tab-cash > section.panel:has(#movementForm):before{width:7px;background:linear-gradient(180deg,#fff0bd 0%,#e6c477 28%,#b9822e 65%,#f7dfa1 100%);box-shadow:0 0 16px #e9c77999}
+#tab-cash > section.panel:has(#movementForm) .panel-head{border-bottom:1px solid #e5c47b88;padding-bottom:18px}
+#tab-cash > section.panel:has(#movementForm) .panel-head .eyebrow{color:#f4d99a;text-shadow:0 0 12px #d5a84b66;letter-spacing:2.5px}
+#tab-cash > section.panel:has(#movementForm) .panel-head h3{color:#ffe8b5;text-shadow:0 2px 16px #d6a64a55;font-size:25px}
+#tab-cash #movementForm label{color:#f2dcae;font-weight:800;text-shadow:0 1px 8px #d3a64b22}
+#tab-cash #movementForm input,#tab-cash #movementForm select{background:linear-gradient(180deg,#100e0a,#17130c);border:1.5px solid #d9b66d;color:#fff3d4;box-shadow:inset 0 1px #f8e6bd18,0 0 0 1px #d6aa4b1c}
+#tab-cash #movementForm input:hover,#tab-cash #movementForm select:hover{border-color:#ffe5a3;box-shadow:0 0 12px #d8ad5a35}
+#tab-cash #movementForm input:focus,#tab-cash #movementForm select:focus{border-color:#fff0bd;box-shadow:0 0 0 3px #e5bf6c38,0 0 18px #d8ad5a55}
+#tab-cash #movementForm .primary{color:#241707;background:linear-gradient(135deg,#fff0bd 0%,#f0d48e 18%,#d5aa55 48%,#f2d58e 72%,#b98232 100%);border:1px solid #ffedb4;font-weight:900;letter-spacing:.25px;text-shadow:0 1px #fff6d7aa;box-shadow:0 0 0 1px #a9782d88,0 7px 22px #d6a64a55,inset 0 1px #fff9df}
+#tab-cash #movementForm .primary:hover{filter:brightness(1.13) saturate(1.12);box-shadow:0 0 0 1px #fff0bd,0 0 24px #e8c16d88,inset 0 1px #fff9df}
