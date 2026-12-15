@@ -176,3 +176,7 @@ tbody tr:hover{background:#ffffff06}
 .bookings-panel .panel-head{margin-bottom:10px}
 @media(max-width:1050px){.walkin-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.walkin-form{grid-template-columns:1fr;gap:11px}.walkin-panel .panel-head h3,.bookings-panel .panel-head h3{font-size:18px}.walkin-submit{width:100%}.walkin-mark{width:36px;height:36px}}
+
+/* Identificação discreta de atendimentos avulsos */
+.walkin-row{background:linear-gradient(90deg,#c7a66a0d,transparent 72%)}
+.walkin-pill{background:#c7a66a20!important;color:#e4c58e!important;border:1px solid #c7a66a55}
