@@ -203,7 +203,10 @@ function renderOverviewStatus(month){
 }
 function emptyRow(cols,message){return '<tr><td colspan="'+cols+'" style="text-align:center;color:#888;padding:25px">'+esc(message)+'</td></tr>'}
 function serviceRow(x){return '<tr><td>'+esc(x.service_date)+'</td><td>'+esc(x.client_name)+'</td><td>'+esc(x.service)+'</td><td>'+esc(x.barber)+'</td><td class="amount">'+brl(x.amount)+'</td></tr>'}
-function renderServices(){const month=$("serviceMonth").value||currentMonth(),barber=$("serviceBarber").value,rows=byMonth(services,"service_date",month).filter(x=>!barber||x.barber===barber);$("servicesTable").innerHTML=rows.map(x=>'<tr><td>'+esc(x.service_date)+'</td><td>'+esc(x.client_name)+'</td><td>'+esc(x.service)+'</td><td>'+esc(x.barber)+'</td><td>'+esc(x.payment_method)+'</td><td class="amount">'+brl(x.amount)+'</td></tr>').join("")||emptyRow(6,"Nenhum serviço encontrado")}
+function renderServices(){
+ const month=$("serviceMonth").value||currentMonth(),barber=$("serviceBarber").value,rows=byMonth(services,"service_date",month).filter(x=>!barber||x.barber===barber);
+ $("servicesTable").innerHTML=rows.map(x=>'<tr><td>'+esc(x.service_date)+'</td><td>'+esc(x.client_name)+'</td><td>'+esc(x.service)+'</td><td>'+esc(x.barber)+'</td><td>'+esc(x.payment_method)+'</td><td class="amount">'+brl(x.amount)+'</td><td class="service-actions"><button class="action" data-edit-service="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-service="'+esc(x.id)+'">Excluir</button></td></tr>').join("")||emptyRow(7,"Nenhum serviço encontrado")
+}
 function renderMovements(){const month=$("cashMonth").value||currentMonth(),rows=movements.filter(x=>String(x.created_at||"").slice(0,7)===month);$("movementsTable").innerHTML=rows.map(x=>'<tr><td>'+new Date(x.created_at).toLocaleDateString("pt-BR")+'</td><td><span class="pill '+(x.type==="saida"?"cancelled":"")+'">'+(x.type==="saida"?"Despesa":"Entrada")+'</span></td><td>'+esc(x.description)+'</td><td>'+esc(x.barber)+'</td><td class="'+(x.type==="saida"?"":"amount")+'">'+(x.type==="saida"?"− ":"+ ")+brl(x.amount)+'</td></tr>').join("")||emptyRow(5,"Nenhuma movimentação neste mês")}
 function renderBookings(){
   const from=$("bookingDate").value||today(),barber=$("bookingBarber").value;
@@ -266,6 +269,25 @@ $("walkinDate").value=today();
 $("movementForm").addEventListener("submit",async event=>{
   event.preventDefault();const amount=Number($("movAmount").value);if(!Number.isFinite(amount)||amount<=0)return;
   try{await api("add-movement",{type:$("movType").value,amount,description:$("movDescription").value.trim(),barber:$("movBarber").value});event.target.reset();$("movBarber").value="Arruda";toast("Lançamento salvo.");await loadData()}catch(error){toast(error.message)}
+});
+$("servicesTable").addEventListener("click",async event=>{
+ const edit=event.target.closest("[data-edit-service]"),del=event.target.closest("[data-delete-service]");
+ if(edit){
+  const item=services.find(x=>x.id===edit.dataset.editService);if(!item)return;
+  const service=prompt("Edite o serviço e os extras (remova o extra incorreto se necessário):",item.service);if(service===null)return;
+  const cleanService=service.trim();if(!cleanService||cleanService.length>300){toast("Informe um serviço válido, com até 300 caracteres.");return}
+  const raw=prompt("Valor total recebido (R$):",String(item.amount));if(raw===null)return;
+  const amount=Number(raw.replace(",", "."));if(!Number.isFinite(amount)||amount<=0){toast("Informe um valor válido.");return}
+  const paymentRaw=prompt("Forma de pagamento: Pix, Cartão ou Dinheiro",item.payment_method);if(paymentRaw===null)return;
+  const normalized=paymentRaw.trim().toLowerCase(),payment=normalized==="pix"?"Pix":normalized==="cartão"||normalized==="cartao"?"Cartão":normalized==="dinheiro"?"Dinheiro":null;
+  if(!payment){toast("Use Pix, Cartão ou Dinheiro.");return}
+  try{await api("update-service-record",{serviceId:item.id,service:cleanService,amount,payment});toast("Serviço atualizado.");await loadData()}catch(error){toast(error.message)}
+ }
+ if(del){
+  const item=services.find(x=>x.id===del.dataset.deleteService);if(!item)return;
+  if(!confirm("Excluir este registro de serviço? O valor será removido dos relatórios e do faturamento. Esta ação não pode ser desfeita."))return;
+  try{await api("delete-service-record",{serviceId:item.id});toast("Registro de serviço excluído.");await loadData()}catch(error){toast(error.message)}
+ }
 });
 $("bookingsTable").addEventListener("click",event=>{const button=event.target.closest("[data-complete]");if(button)completeBooking(button.dataset.complete)});
 $("todayLabel").textContent=new Date().toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});
