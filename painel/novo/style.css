@@ -187,3 +187,34 @@ tbody tr:hover{background:#ffffff06}
 .danger-action{border-color:#b85e5e!important;color:#e6a0a0!important;background:#8d303018!important}
 .danger-action:hover{background:#9d3b3b30!important}
 @media(max-width:700px){.service-actions{gap:5px}.service-actions .action{min-width:58px;padding:7px 8px}}
+
+
+/* Agenda — acabamento premium e leitura operacional */
+#tab-bookings .section-heading{padding:4px 2px 17px}
+#tab-bookings .section-heading h2{font-size:clamp(28px,3vw,36px);letter-spacing:-.5px}
+#tab-bookings .walkin-panel{box-shadow:0 18px 42px #0004;border-color:#d1ad7055}
+#tab-bookings .bookings-panel{border-color:#ffffff18;box-shadow:0 18px 42px #0003}
+#tab-bookings .bookings-panel .panel-head{padding-bottom:15px;border-bottom:1px solid #ffffff12}
+#tab-bookings .bookings-panel .panel-head h3{font-size:22px}
+#tab-bookings .bookings-panel .muted{font-size:12px;margin-top:6px}
+#tab-bookings .filters{display:flex;gap:14px;align-items:end}
+#tab-bookings .filters label{min-width:190px}
+#tab-bookings .bookings-panel table{min-width:760px}
+#tab-bookings .bookings-panel th{padding:15px 13px;font-size:9px;letter-spacing:1.25px;background:#ffffff07}
+#tab-bookings .bookings-panel td{padding:16px 13px;font-size:12px}
+#tab-bookings .bookings-panel tbody tr{border-left:2px solid transparent}
+#tab-bookings .bookings-panel tbody tr:hover{background:linear-gradient(90deg,#d1ad7010,#ffffff04)}
+#tab-bookings .bookings-panel .pill{padding:6px 10px;border:1px solid #82c19b35}
+#tab-bookings .bookings-panel .walkin-pill{border-color:#d1ad7055}
+#tab-bookings .bookings-panel [data-complete]{padding:9px 13px;min-width:128px}
+#tab-bookings .walkin-form{gap:16px}
+#tab-bookings .walkin-form label{font-size:11px;letter-spacing:.15px}
+#tab-bookings .walkin-form input,#tab-bookings .walkin-form select{background:#0b0d10;border-color:#383c43}
+#tab-bookings .walkin-submit{font-weight:800;letter-spacing:.15px}
+@media(max-width:700px){
+ #tab-bookings .filters{display:grid;grid-template-columns:1fr 1fr}
+ #tab-bookings .filters label{min-width:0}
+ #tab-bookings .bookings-panel{padding:13px 10px}
+ #tab-bookings .bookings-panel .panel-head h3{font-size:18px}
+ #tab-bookings .bookings-panel td{padding:14px 11px}
+}
