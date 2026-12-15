@@ -219,7 +219,7 @@ function renderBookings(){
     date:x.service_date,time:"—",client:x.client_name,service:x.service,barber:x.barber,status:"Avulso",missed:false,done:true,id:x.id,walkin:true
   }));
   const rows=[...booked,...walkins].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
-  $("bookingsTable").innerHTML=rows.map(x=>'<tr class="'+(x.walkin?"walkin-row":"")+'"><td>'+esc(x.date)+' · '+esc(x.time)+'</td><td>'+esc(x.client)+'</td><td>'+esc(x.service)+'</td><td>'+esc(x.barber)+'</td><td><span class="pill '+(x.missed?"cancelled":x.walkin?"walkin-pill":"")+'">'+x.status+'</span></td><td>'+(x.walkin?'<span class="muted">Atendimento avulso</span>':'<div class="service-actions"><button class="action" data-edit-booking="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-booking="'+esc(x.id)+'">Excluir</button>'+(x.done?'<span class="muted">Registrado</span>':x.missed?'<span class="muted">Faltou</span>':'<button class="action" data-complete="'+esc(x.id)+'">Concluir serviço</button>')+'</div>')+'</td></tr>').join("")||emptyRow(6,"Nenhum agendamento ou atendimento encontrado");
+  $("bookingsTable").innerHTML=rows.map(x=>'<tr class="'+(x.walkin?"walkin-row":"")+'"><td>'+esc(x.date)+' · '+esc(x.time)+'</td><td>'+esc(x.client)+'</td><td>'+esc(x.service)+'</td><td>'+esc(x.barber)+'</td><td><span class="pill '+(x.missed?"cancelled":x.walkin?"walkin-pill":"")+'">'+x.status+'</span></td><td>'+(x.walkin?'<div class="service-actions"><button class="action" data-edit-walkin="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-walkin="'+esc(x.id)+'">Excluir</button><span class="muted">Atendimento avulso</span></div>':'<div class="service-actions"><button class="action" data-edit-booking="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-booking="'+esc(x.id)+'">Excluir</button>'+(x.done?'<span class="muted">Registrado</span>':x.missed?'<span class="muted">Faltou</span>':'<button class="action" data-complete="'+esc(x.id)+'">Concluir serviço</button>')+'</div>')+'</td></tr>').join("")||emptyRow(6,"Nenhum agendamento ou atendimento encontrado");
 }
 async function completeBooking(id){
   const booking=bookings.find(x=>x.id===id);if(!booking)return;
@@ -291,6 +291,23 @@ $("servicesTable").addEventListener("click",async event=>{
 });
 
 $("bookingsTable").addEventListener("click",async event=>{
+ const editWalkin=event.target.closest("[data-edit-walkin]"),delWalkin=event.target.closest("[data-delete-walkin]");
+ if(editWalkin){
+  const item=services.find(x=>x.id===editWalkin.dataset.editWalkin);if(!item)return;
+  const service=prompt("Edite o serviço e os extras (remova o extra incorreto se necessário):",item.service);if(service===null)return;
+  const cleanService=service.trim();if(!cleanService||cleanService.length>300){toast("Informe um serviço válido, com até 300 caracteres.");return}
+  const raw=prompt("Valor total recebido (R$):",String(item.amount));if(raw===null)return;
+  const amount=Number(raw.replace(",", "."));if(!Number.isFinite(amount)||amount<=0){toast("Informe um valor válido.");return}
+  const paymentRaw=prompt("Forma de pagamento: Pix, Cartão ou Dinheiro",item.payment_method);if(paymentRaw===null)return;
+  const normalized=paymentRaw.trim().toLowerCase(),payment=normalized==="pix"?"Pix":normalized==="cartão"||normalized==="cartao"?"Cartão":normalized==="dinheiro"?"Dinheiro":null;
+  if(!payment){toast("Use Pix, Cartão ou Dinheiro.");return}
+  try{await api("update-service-record",{serviceId:item.id,service:cleanService,amount,payment});toast("Atendimento avulso atualizado.");await loadData()}catch(error){toast(error.message)}
+ }
+ if(delWalkin){
+  const item=services.find(x=>x.id===delWalkin.dataset.deleteWalkin);if(!item)return;
+  if(!confirm("Excluir este atendimento avulso? O valor será removido dos relatórios e do faturamento. Esta ação não pode ser desfeita."))return;
+  try{await api("delete-service-record",{serviceId:item.id});toast("Atendimento avulso excluído.");await loadData()}catch(error){toast(error.message)}
+ }
  const edit=event.target.closest("[data-edit-booking]"),del=event.target.closest("[data-delete-booking]"),complete=event.target.closest("[data-complete]");
  if(edit){
   const item=bookings.find(x=>x.id===edit.dataset.editBooking);if(!item)return;
