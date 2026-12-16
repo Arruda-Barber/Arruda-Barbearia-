@@ -319,3 +319,13 @@ tbody tr:hover{background:#ffffff06}
   filter:brightness(1.16) saturate(1.15);
   box-shadow:0 0 0 1px #fff2c5,0 0 28px #f1d38c,0 10px 28px #d4a34dcc,inset 0 1px #fff;
 }
+
+/* Fluxo de caixa — cores de leitura imediata */
+#tab-cash .income-pill{color:#b9f3ce!important;background:linear-gradient(135deg,#123d29,#0e2b1e)!important;border:1px solid #35a66a!important;box-shadow:0 0 12px #22a45b20}
+#tab-cash .expense-pill{color:#ffc1bc!important;background:linear-gradient(135deg,#4b191b,#301113)!important;border:1px solid #d65b5b!important;box-shadow:0 0 12px #d6454520}
+#tab-cash .income-amount{color:#67d995!important;font-weight:800}
+#tab-cash .expense-amount{color:#ff7777!important;font-weight:800}
+#tab-cash tr.movement-income:hover{background:linear-gradient(90deg,#1b704020,transparent)!important}
+#tab-cash tr.movement-expense:hover{background:linear-gradient(90deg,#8f303020,transparent)!important}
+#tab-cash #cashIncome,#tab-cash #totalIn{color:#67d995!important}
+#tab-cash #cashExpense,#tab-cash #totalOut{color:#ff7777!important}
