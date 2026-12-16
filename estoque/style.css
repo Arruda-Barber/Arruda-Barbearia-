@@ -5,3 +5,5 @@
 
 /* Histórico de compras em largura total e leitura ampliada */
 .history-grid{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:0}.history-grid>.panel{width:100%;padding:25px 26px;margin:18px 0}.history-grid .panel-title{margin-bottom:22px}.history-grid .panel-title h2{font-size:24px}.history-grid table{width:100%;min-width:1050px}.history-grid th{font-size:11px;padding:16px 13px}.history-grid td{font-size:14px;padding:17px 13px}.history-grid .action{font-size:12px;padding:8px 12px}@media(max-width:600px){.history-grid>.panel{padding:17px 13px}.history-grid .panel-title h2{font-size:21px}.history-grid th{font-size:10px}.history-grid td{font-size:12px;padding:13px 10px}}
+
+.stock-item .action{margin-top:10px;display:block;width:100%;padding:8px 6px;font-size:11px}.stock-item strong{font-variant-numeric:tabular-nums}.stock-item{display:flex;flex-direction:column;align-items:flex-start}.purchase-preview{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
