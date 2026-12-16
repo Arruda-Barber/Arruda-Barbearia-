@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909"><title>Arruda Barber | Estoque</title>
-<link rel="stylesheet" href="./style.css?v=2">
+<link rel="stylesheet" href="./style.css?v=3">
 </head>
 <body>
 <div id="login" class="login-wrap"><form id="loginForm" class="login-card">
@@ -28,7 +28,7 @@
 <section class="panel"><div class="panel-title"><div><p class="eyebrow">VISÃO RÁPIDA</p><h2>Produtos e disponibilidade</h2></div><span id="lowCount" class="pill">0 em estoque baixo</span></div><div id="stockCards" class="stock-grid"></div></section>
 <div class="forms-grid">
 <section id="productPanel" class="panel"><div class="panel-title"><div><p class="eyebrow">CADASTRO</p><h2>Adicionar ou editar produto</h2></div></div>
-<form id="productForm" class="form-grid"><input type="hidden" id="productId"><label>Nome do produto<input id="productName" placeholder="Ex.: Heineken  long neck" required maxlength="100"></label><label>Categoria<select id="productCategory"><option>Bebida</option><option>Alimento</option><option>Produto de barbearia</option><option>Outro</option></select></label><label>Custo unitário (R$)<input id="productCost" type="number" min="0" step=".01" required placeholder="0,00"></label><label>Preço de venda (R$)<input id="productPrice" type="number" min="0" step=".01" required placeholder="0,00"></label><label>Alerta de estoque mínimo<input id="productMin" type="number" min="0" step="1" value="5"></label><div class="form-actions"><button class="btn gold">Salvar produto</button><button id="cancelEdit" type="button" class="btn ghost">Limpar</button></div></form></section>
+<form id="productForm" class="form-grid"><input type="hidden" id="productId"><label>Nome do produto<input id="productName" placeholder="Ex.: Heineken  long neck" required maxlength="100"></label><label>Categoria<select id="productCategory"><option>Bebida</option><option>Alimento</option><option>Produto de barbearia</option><option>Outro</option></select></label><label>Custo unitário (R$)<input id="productCost" type="number" min="0" step=".01" required placeholder="0,00"></label><label>Preço de venda (R$)<input id="productPrice" type="number" min="0" step=".01" required placeholder="0,00"></label><label>Quantidade atual no freezer<input id="productStock" type="number" min="0" max="10000" step="1" value="0" required><small class="hint">Informe a contagem física atual. Ao registrar uma compra, o sistema soma automaticamente as novas unidades.</small></label><label>Alerta de estoque mínimo<input id="productMin" type="number" min="0" step="1" value="5"></label><div class="form-actions"><button class="btn gold">Salvar produto</button><button id="cancelEdit" type="button" class="btn ghost">Limpar</button></div></form></section>
 <section id="purchasePanel" class="panel"><div class="panel-title"><div><p class="eyebrow">ENTRADA DE MERCADORIA</p><h2>Registrar compra</h2></div></div>
 <form id="purchaseForm" class="form-grid"><label>Produto<select id="purchaseProduct" required></select></label><label>Quantidade comprada<input id="purchaseQty" type="number" min="1" step="1" required></label><label>Custo por unidade (R$)<input id="purchaseCost" type="number" min="0" step=".01" required></label><label>Fornecedor (opcional)<input id="supplier" maxlength="100" placeholder="Nome do fornecedor"></label><div id="purchasePreview" class="purchase-preview">Informe quantidade e custo para calcular total e lucro estimado.</div><div class="form-actions"><button class="btn gold">Registrar compra</button></div></form><p class="hint">A compra aumenta o estoque e lança automaticamente uma saída no financeiro. Disponível para toda a equipe.</p></section>
 
@@ -39,5 +39,5 @@
 <section class="panel"><div class="panel-title"><div><p class="eyebrow">HISTÓRICO</p><h2>Compras recentes</h2></div></div><div class="table-wrap"><table><thead><tr><th>DATA</th><th>PRODUTO</th><th>QTD.</th><th>CUSTO/UN.</th><th>CUSTO TOTAL</th><th>VENDA/UN. ATUAL</th><th>LUCRO POTENCIAL</th><th>FORNECEDOR</th><th>AÇÃO</th></tr></thead><tbody id="purchasesTable"></tbody></table></div></section>
 </div>
 <footer>ARRUDA BARBER · ESTOQUE E MOVIMENTAÇÃO INTEGRADOS AO FINANCEIRO</footer>
-</main></div><div id="toast" class="toast"></div><script src="./app.js?v=6"></script>
+</main></div><div id="toast" class="toast"></div><script src="./app.js?v=7"></script>
 </body></html>
