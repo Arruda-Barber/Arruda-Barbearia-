@@ -7,7 +7,7 @@
 <title>Arruda Barber | Financeiro Novo</title>
 <link rel="stylesheet" href="./style.css?v=20261216-16">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1"></script>
-<script defer src="./app.js?v=20261216-16"></script>
+<script defer src="./app.js?v=20261216-17"></script>
 </head>
 <body>
 <div id="pinView" class="auth-shell">
@@ -109,6 +109,7 @@
       <section id="tab-cash" class="tab hidden">
         <div class="section-heading"><div><p class="eyebrow">CONTROLE FINANCEIRO</p><h2>Fluxo de caixa</h2><p class="muted">Registre entradas extras e despesas da barbearia.</p></div></div>
         <div class="metrics compact"><article class="metric"><span>ENTRADAS EXTRAS</span><strong id="cashIncome">R$ 0,00</strong></article><article class="metric"><span>DESPESAS</span><strong id="cashExpense">R$ 0,00</strong></article><article class="metric"><span>SALDO DE LANÇAMENTOS</span><strong id="cashNet">R$ 0,00</strong></article></div>
+        <section class="panel"><div class="panel-head"><div><p class="eyebrow">VENDA DE BEBIDAS E PRODUTOS</p><h3>Registrar venda e baixar estoque</h3><p class="muted">A entrada vai para o fluxo de caixa e a quantidade é descontada do estoque.</p></div></div><form id="stockSaleForm" class="movement-form"><label>Produto<select id="stockSaleProduct" required><option value="">Carregando produtos...</option></select></label><label>Quantidade vendida<input id="stockSaleQty" type="number" min="1" step="1" value="1" required></label><label>Pagamento<select id="stockSalePayment"><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select></label><label>Responsável<select id="stockSaleBarber"><option>Barbearia</option><option>Arruda</option><option>Felipe</option><option>Thalita</option></select></label><button class="primary" type="submit">Lançar venda</button></form><p id="stockSalePreview" class="muted">Selecione um produto.</p></section>
         <section class="panel"><div class="panel-head"><div><p class="eyebrow">NOVO LANÇAMENTO</p><h3>Adicionar movimentação</h3></div></div>
           <form id="movementForm" class="movement-form">
             <label>Tipo<select id="movType"><option value="entrada">Entrada</option><option value="saida">Despesa</option></select></label>
