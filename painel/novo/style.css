@@ -329,3 +329,11 @@ tbody tr:hover{background:#ffffff06}
 #tab-cash tr.movement-expense:hover{background:linear-gradient(90deg,#8f303020,transparent)!important}
 #tab-cash #cashIncome,#tab-cash #totalIn{color:#67d995!important}
 #tab-cash #cashExpense,#tab-cash #totalOut{color:#ff7777!important}
+
+
+/* Resumo financeiro abaixo da agenda */
+.bookings-revenue-total{margin-top:18px;padding:20px 22px;border:1px solid rgba(199,166,106,.42);border-radius:14px;background:linear-gradient(135deg,rgba(199,166,106,.16),rgba(20,20,20,.72));display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bookings-revenue-total span{font-size:11px;font-weight:800;letter-spacing:1.3px;color:#d7bd8c}
+.bookings-revenue-total strong{font-size:clamp(22px,3vw,30px);color:#83c99b;margin-left:auto}
+.bookings-revenue-total small{flex-basis:100%;color:#aaa;font-size:11px}
+@media(max-width:600px){.bookings-revenue-total{padding:16px}.bookings-revenue-total strong{margin-left:0}}
