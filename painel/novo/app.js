@@ -8,7 +8,7 @@ const $ = id => document.getElementById(id);
 const brl = value => (Number(value)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const today = () => new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo"}).format(new Date());
 const currentMonth = () => today().slice(0,7);
-let services=[], movements=[], bookings=[];
+let services=[], movements=[], bookings=[], stockProducts=[];
 
 function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");window.setTimeout(()=>el.classList.remove("show"),3000)}
 function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -31,7 +31,7 @@ async function api(action, extra={}) {
 }
 async function loadData(){
   const data=await api("load");
-  services=data.services||[];movements=data.movements||[];bookings=data.bookings||[];renderAll();
+  services=data.services||[];movements=data.movements||[];bookings=data.bookings||[];stockProducts=data.stockProducts||[];renderAll();
 }
 function byMonth(rows,key,month){return rows.filter(row=>String(row[key]||"").slice(0,7)===month)}
 function renderAll(){
@@ -207,7 +207,9 @@ function renderServices(){
  const month=$("serviceMonth").value||currentMonth(),barber=$("serviceBarber").value,rows=byMonth(services,"service_date",month).filter(x=>!barber||x.barber===barber);
  $("servicesTable").innerHTML=rows.map(x=>'<tr><td>'+esc(x.service_date)+'</td><td>'+esc(x.client_name)+'</td><td>'+esc(x.service)+'</td><td>'+esc(x.barber)+'</td><td>'+esc(x.payment_method)+'</td><td class="amount">'+brl(x.amount)+'</td><td class="service-actions"><button class="action" data-edit-service="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-service="'+esc(x.id)+'">Excluir</button></td></tr>').join("")||emptyRow(7,"Nenhum serviço encontrado")
 }
-function renderMovements(){
+function renderStockSaleOptions(){const el=$("stockSaleProduct");if(!el)return;const old=el.value;el.innerHTML='<option value="">Selecione o produto...</option>'+stockProducts.filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' · '+p.stock_quantity+' un. · '+brl(p.sale_price)+'</option>').join("");if(stockProducts.some(p=>p.id===old&&p.active))el.value=old;updateStockSalePreview()}
+function updateStockSalePreview(){const p=stockProducts.find(x=>x.id===$("stockSaleProduct")?.value),qty=Math.max(0,Math.floor(Number($("stockSaleQty")?.value)||0)),el=$("stockSalePreview");if(el)el.textContent=p?"Total: "+brl(qty*Number(p.sale_price))+" · Restante: "+(Number(p.stock_quantity)-qty)+" un.":"Selecione um produto."}
+function renderMovements(){renderStockSaleOptions();
  const month=$("cashMonth").value||currentMonth();
  const rows=movements.filter(x=>String(x.created_at||"").slice(0,7)===month);
  $("movementsTable").innerHTML=rows.map(x=>{
@@ -276,6 +278,9 @@ $("walkinForm").addEventListener("submit",async event=>{
   }catch(error){toast(error.message)}
 });
 $("walkinDate").value=today();
+$("stockSaleProduct").addEventListener("change",updateStockSalePreview);
+$("stockSaleQty").addEventListener("input",updateStockSalePreview);
+$("stockSaleForm").addEventListener("submit",async event=>{event.preventDefault();const productId=$("stockSaleProduct").value,quantity=Math.floor(Number($("stockSaleQty").value)),barber=$("stockSaleBarber").value,payment=$("stockSalePayment").value;if(!productId||!Number.isInteger(quantity)||quantity<1){toast("Selecione o produto e informe a quantidade.");return}try{await api("sell-stock-product",{productId,quantity,barber,payment});event.target.reset();$("stockSaleQty").value=1;$("stockSaleBarber").value="Barbearia";await loadData();toast("Venda lançada no financeiro e estoque atualizado.")}catch(error){toast(error.message)}});
 $("movementForm").addEventListener("submit",async event=>{
   event.preventDefault();const amount=Number($("movAmount").value);if(!Number.isFinite(amount)||amount<=0)return;
   try{await api("add-movement",{type:$("movType").value,amount,description:$("movDescription").value.trim(),barber:$("movBarber").value});event.target.reset();$("movBarber").value="Arruda";toast("Lançamento salvo.");await loadData()}catch(error){toast(error.message)}
