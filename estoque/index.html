@@ -18,23 +18,26 @@
 <header class="top"><div class="brand"><img src="https://raw.githubusercontent.com/Arruda-Barber/Arruda-Barbearia-/main/arruda-logo-site.webp" alt=""><div><b>ARRUDA <span>BARBER</span></b><small>CONTROLE DE ESTOQUE</small></div></div><div class="top-right"><span id="who"></span><button id="refresh" class="btn ghost">↻ Atualizar</button><button id="logout" class="btn ghost">Sair</button></div></header>
 <main class="wrap">
 <section class="intro"><div><p class="eyebrow">CONTROLE DE BEBIDAS E PRODUTOS</p><h1>Estoque <em>sob controle.</em></h1><p>Registre compras, acompanhe as saídas e saiba quanto a barbearia está lucrando.</p></div><div class="seal">💈</div></section>
-<section class="metrics">
-<article class="metric"><small>UNIDADES EM ESTOQUE</small><strong id="mStock">0</strong><span>Disponibilidade atual</span></article>
-<article class="metric red"><small>INVESTIDO EM COMPRAS</small><strong id="mCost">R$ 0,00</strong><span>Compras registradas</span></article>
+<section class="metrics finance-metrics">
+<article class="metric"><small>UNIDADES DISPONÍVEIS</small><strong id="mStock">0</strong><span>Saldo atual de produtos</span></article>
+<article class="metric red"><small>TOTAL COMPRADO</small><strong id="mCost">R$ 0,00</strong><span>Investimento registrado em compras</span></article>
+<article class="metric"><small>CUSTO DO ESTOQUE ATUAL</small><strong id="mStockCost">R$ 0,00</strong><span>Valor de custo das unidades restantes</span></article>
+<article class="metric green"><small>VALOR DE VENDA DO ESTOQUE</small><strong id="mStockSale">R$ 0,00</strong><span>Faturamento potencial se vender tudo</span></article>
+<article class="metric green"><small>LUCRO POTENCIAL DO ESTOQUE</small><strong id="mStockProfit">R$ 0,00</strong><span>Venda estimada menos custo atual</span></article>
 </section>
 <section class="panel"><div class="panel-title"><div><p class="eyebrow">VISÃO RÁPIDA</p><h2>Produtos e disponibilidade</h2></div><span id="lowCount" class="pill">0 em estoque baixo</span></div><div id="stockCards" class="stock-grid"></div></section>
 <div class="forms-grid">
 <section id="productPanel" class="panel"><div class="panel-title"><div><p class="eyebrow">CADASTRO</p><h2>Adicionar ou editar produto</h2></div></div>
 <form id="productForm" class="form-grid"><input type="hidden" id="productId"><label>Nome do produto<input id="productName" placeholder="Ex.: Heineken  long neck" required maxlength="100"></label><label>Categoria<select id="productCategory"><option>Bebida</option><option>Alimento</option><option>Produto de barbearia</option><option>Outro</option></select></label><label>Custo unitário (R$)<input id="productCost" type="number" min="0" step=".01" required placeholder="0,00"></label><label>Preço de venda (R$)<input id="productPrice" type="number" min="0" step=".01" required placeholder="0,00"></label><label>Alerta de estoque mínimo<input id="productMin" type="number" min="0" step="1" value="5"></label><div class="form-actions"><button class="btn gold">Salvar produto</button><button id="cancelEdit" type="button" class="btn ghost">Limpar</button></div></form></section>
 <section id="purchasePanel" class="panel"><div class="panel-title"><div><p class="eyebrow">ENTRADA DE MERCADORIA</p><h2>Registrar compra</h2></div></div>
-<form id="purchaseForm" class="form-grid"><label>Produto<select id="purchaseProduct" required></select></label><label>Quantidade comprada<input id="purchaseQty" type="number" min="1" step="1" required></label><label>Custo por unidade (R$)<input id="purchaseCost" type="number" min="0" step=".01" required></label><label>Fornecedor (opcional)<input id="supplier" maxlength="100" placeholder="Nome do fornecedor"></label><div class="form-actions"><button class="btn gold">Registrar compra</button></div></form><p class="hint">A compra aumenta o estoque e lança automaticamente uma saída no financeiro. Disponível para toda a equipe.</p></section>
+<form id="purchaseForm" class="form-grid"><label>Produto<select id="purchaseProduct" required></select></label><label>Quantidade comprada<input id="purchaseQty" type="number" min="1" step="1" required></label><label>Custo por unidade (R$)<input id="purchaseCost" type="number" min="0" step=".01" required></label><label>Fornecedor (opcional)<input id="supplier" maxlength="100" placeholder="Nome do fornecedor"></label><div id="purchasePreview" class="purchase-preview">Informe quantidade e custo para calcular total e lucro estimado.</div><div class="form-actions"><button class="btn gold">Registrar compra</button></div></form><p class="hint">A compra aumenta o estoque e lança automaticamente uma saída no financeiro. Disponível para toda a equipe.</p></section>
 
 </div>
-<section class="panel"><div class="panel-title"><div><p class="eyebrow">CATÁLOGO</p><h2>Produtos cadastrados</h2></div><input id="search" class="search" placeholder="Buscar produto..."></div><div class="table-wrap"><table><thead><tr><th>PRODUTO</th><th>CUSTO</th><th>VENDA</th><th>LUCRO/UN.</th><th>ESTOQUE</th><th>VENDIDOS</th><th>STATUS</th><th id="actionsHead">AÇÕES</th></tr></thead><tbody id="productsTable"></tbody></table></div></section>
+<section class="panel"><div class="panel-title"><div><p class="eyebrow">CATÁLOGO</p><h2>Produtos cadastrados</h2></div><input id="search" class="search" placeholder="Buscar produto..."></div><div class="table-wrap"><table><thead><tr><th>PRODUTO</th><th>CUSTO/UN.</th><th>VENDA/UN.</th><th>LUCRO/UN.</th><th>CUSTO DO ESTOQUE</th><th>VENDA DO ESTOQUE</th><th>LUCRO POTENCIAL</th><th>ESTOQUE</th><th>VENDIDOS</th><th>STATUS</th><th id="actionsHead">AÇÕES</th></tr></thead><tbody id="productsTable"></tbody></table></div></section>
 <div class="history-grid">
 
-<section class="panel"><div class="panel-title"><div><p class="eyebrow">HISTÓRICO</p><h2>Compras recentes</h2></div></div><div class="table-wrap"><table><thead><tr><th>DATA</th><th>PRODUTO</th><th>QTD.</th><th>CUSTO TOTAL</th><th>FORNECEDOR</th><th>AÇÃO</th></tr></thead><tbody id="purchasesTable"></tbody></table></div></section>
+<section class="panel"><div class="panel-title"><div><p class="eyebrow">HISTÓRICO</p><h2>Compras recentes</h2></div></div><div class="table-wrap"><table><thead><tr><th>DATA</th><th>PRODUTO</th><th>QTD.</th><th>CUSTO/UN.</th><th>CUSTO TOTAL</th><th>VENDA/UN. ATUAL</th><th>LUCRO POTENCIAL</th><th>FORNECEDOR</th><th>AÇÃO</th></tr></thead><tbody id="purchasesTable"></tbody></table></div></section>
 </div>
 <footer>ARRUDA BARBER · ESTOQUE E MOVIMENTAÇÃO INTEGRADOS AO FINANCEIRO</footer>
-</main></div><div id="toast" class="toast"></div><script src="./app.js?v=5"></script>
+</main></div><div id="toast" class="toast"></div><script src="./app.js?v=6"></script>
 </body></html>
