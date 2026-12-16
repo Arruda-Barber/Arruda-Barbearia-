@@ -226,6 +226,9 @@ function renderBookings(){
     date:x.service_date,time:"—",client:x.client_name,service:x.service,barber:x.barber,status:"Avulso",missed:false,done:true,id:x.id,walkin:true
   }));
   const rows=[...booked,...walkins].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+  const completedBookingIds=new Set(booked.filter(x=>x.done).map(x=>x.id));
+  const totalEntries=services.filter(x=>(x.booking_id&&completedBookingIds.has(x.booking_id))||(!x.booking_id&&String(x.service_date||"")>=from&&(!barber||x.barber===barber))).reduce((sum,x)=>sum+(Number(x.amount)||0),0);
+  const totalEl=$("bookingsRevenueTotal");if(totalEl)totalEl.textContent=brl(totalEntries);
   $("bookingsTable").innerHTML=rows.map(x=>'<tr class="'+(x.walkin?"walkin-row":"")+'"><td>'+esc(x.date)+' · '+esc(x.time)+'</td><td>'+esc(x.client)+'</td><td>'+esc(x.service)+'</td><td>'+esc(x.barber)+'</td><td><span class="pill '+(x.missed?"cancelled":x.walkin?"walkin-pill":"")+'">'+x.status+'</span></td><td>'+(x.walkin?'<div class="service-actions"><button class="action" data-edit-walkin="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-walkin="'+esc(x.id)+'">Excluir</button><span class="muted">Atendimento avulso</span></div>':'<div class="service-actions"><button class="action" data-edit-booking="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-booking="'+esc(x.id)+'">Excluir</button>'+(x.done?'<span class="muted">Registrado</span>':x.missed?'<span class="muted">Faltou</span>':'<button class="action" data-complete="'+esc(x.id)+'">Concluir serviço</button>')+'</div>')+'</td></tr>').join("")||emptyRow(6,"Nenhum agendamento ou atendimento encontrado");
 }
 async function completeBooking(id){
