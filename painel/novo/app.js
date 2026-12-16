@@ -207,7 +207,14 @@ function renderServices(){
  const month=$("serviceMonth").value||currentMonth(),barber=$("serviceBarber").value,rows=byMonth(services,"service_date",month).filter(x=>!barber||x.barber===barber);
  $("servicesTable").innerHTML=rows.map(x=>'<tr><td>'+esc(x.service_date)+'</td><td>'+esc(x.client_name)+'</td><td>'+esc(x.service)+'</td><td>'+esc(x.barber)+'</td><td>'+esc(x.payment_method)+'</td><td class="amount">'+brl(x.amount)+'</td><td class="service-actions"><button class="action" data-edit-service="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-service="'+esc(x.id)+'">Excluir</button></td></tr>').join("")||emptyRow(7,"Nenhum serviço encontrado")
 }
-function renderMovements(){const month=$("cashMonth").value||currentMonth(),rows=movements.filter(x=>String(x.created_at||"").slice(0,7)===month);$("movementsTable").innerHTML=rows.map(x=>'<tr><td>'+new Date(x.created_at).toLocaleDateString("pt-BR")+'</td><td><span class="pill '+(x.type==="saida"?"cancelled":"")+'">'+(x.type==="saida"?"Despesa":"Entrada")+'</span></td><td>'+esc(x.description)+'</td><td>'+esc(x.barber)+'</td><td class="'+(x.type==="saida"?"":"amount")+'">'+(x.type==="saida"?"− ":"+ ")+brl(x.amount)+'</td><td class="service-actions"><button class="action" data-edit-movement="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-movement="'+esc(x.id)+'">Excluir</button></td></tr>').join("")||emptyRow(6,"Nenhuma movimentação neste mês")}
+function renderMovements(){
+ const month=$("cashMonth").value||currentMonth();
+ const rows=movements.filter(x=>String(x.created_at||"").slice(0,7)===month);
+ $("movementsTable").innerHTML=rows.map(x=>{
+   const isExpense=x.type==="saida";
+   return '<tr class="'+(isExpense?"movement-expense":"movement-income")+'"><td>'+new Date(x.created_at).toLocaleDateString("pt-BR")+'</td><td><span class="pill '+(isExpense?"expense-pill":"income-pill")+'">'+(isExpense?"Saída":"Entrada")+'</span></td><td>'+esc(x.description)+'</td><td>'+esc(x.barber)+'</td><td class="'+(isExpense?"expense-amount":"income-amount")+'">'+(isExpense?"− ":"+ ")+brl(x.amount)+'</td><td class="service-actions"><button class="action" data-edit-movement="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-movement="'+esc(x.id)+'">Excluir</button></td></tr>';
+ }).join("")||emptyRow(6,"Nenhuma movimentação neste mês");
+}
 function renderBookings(){
   const from=$("bookingDate").value||today(),barber=$("bookingBarber").value;
   const booked=bookings.filter(x=>x.booking_date>=from&&x.status!=="cancelled"&&(!barber||x.barber===barber)).map(x=>{
