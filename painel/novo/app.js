@@ -278,6 +278,7 @@ $("walkinForm").addEventListener("submit",async event=>{
   }catch(error){toast(error.message)}
 });
 $("walkinDate").value=today();
+
 $("stockSaleProduct").addEventListener("change",updateStockSalePreview);
 $("stockSaleQty").addEventListener("input",updateStockSalePreview);
 $("stockSaleForm").addEventListener("submit",async event=>{event.preventDefault();const productId=$("stockSaleProduct").value,quantity=Math.floor(Number($("stockSaleQty").value)),barber=$("stockSaleBarber").value,payment=$("stockSalePayment").value;if(!productId||!Number.isInteger(quantity)||quantity<1){toast("Selecione o produto e informe a quantidade.");return}try{await api("sell-stock-product",{productId,quantity,barber,payment});event.target.reset();$("stockSaleQty").value=1;$("stockSaleBarber").value="Barbearia";await loadData();toast("Venda lançada no financeiro e estoque atualizado.")}catch(error){toast(error.message)}});
