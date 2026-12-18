@@ -10,6 +10,15 @@ const today = () => new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo
 const currentMonth = () => today().slice(0,7);
 let services=[], movements=[], bookings=[], stockProducts=[];
 
+function removeDuplicateStockSalePanels(){
+ const panels=[...document.querySelectorAll("#appView section.panel")].filter(section=>{
+  const heading=section.querySelector("h3");
+  return heading&&heading.textContent.trim().toLowerCase()==="registrar venda e baixar estoque";
+ });
+ panels.slice(1).forEach(section=>section.remove());
+}
+removeDuplicateStockSalePanels();
+
 function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");window.setTimeout(()=>el.classList.remove("show"),3000)}
 function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function setMessage(id,message,isError=false){const el=$(id);el.textContent=message;el.classList.toggle("error",isError)}
