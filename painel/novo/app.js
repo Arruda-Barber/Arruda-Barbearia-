@@ -261,9 +261,9 @@ async function completeBooking(id){
 $("pinForm").addEventListener("submit",async event=>{
  event.preventDefault();const pin=$("adminPin").value.trim();
  if(!/^\d{4}$/.test(pin)){setMessage("pinMessage","Digite os 4 números do PIN.",true);return;}
- const button=event.submitter;button.disabled=true;button.textContent="Verificando...";devicePin=pin;
+ const button=$("pinForm").querySelector('button[type="submit"]');if(!button){setMessage("pinMessage","Botão de acesso não encontrado. Atualize a página.",true);return;}button.disabled=true;button.textContent="Verificando...";devicePin=pin;
  try{await api("check");localStorage.setItem(DEVICE_KEY,pin);showApp();setMessage("pinMessage","Acesso autorizado. Carregando seus dados...");try{await loadData();}catch(loadError){toast("Painel aberto, mas houve erro ao carregar os dados: "+loadError.message);}}
- catch(error){devicePin="";localStorage.removeItem(DEVICE_KEY);setMessage("pinMessage","Não foi possível validar o acesso: "+error.message,true);}
+ catch(error){devicePin="";localStorage.removeItem(DEVICE_KEY);showAuth();setMessage("pinMessage","Não foi possível validar o acesso: "+error.message,true);}
  button.disabled=false;button.textContent="Acessar painel";
 });
 $("logoutBtn").addEventListener("click",()=>{localStorage.removeItem(DEVICE_KEY);devicePin="";$("adminPin").value="";showAuth();setMessage("pinMessage","Painel bloqueado neste aparelho.");});
