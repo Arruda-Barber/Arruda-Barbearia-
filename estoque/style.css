@@ -10,3 +10,6 @@
 
 /* Organização dos três formulários principais */
 .forms-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.forms-grid>.panel{height:100%}@media(max-width:1100px){.forms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.forms-grid{grid-template-columns:1fr}}
+
+/* Uma única área de lançamento de vendas, com destaque visual */
+#saleForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#saleForm .sale-preview,#saleForm .form-actions{grid-column:1/-1}@media(max-width:700px){#saleForm{grid-template-columns:1fr}}
