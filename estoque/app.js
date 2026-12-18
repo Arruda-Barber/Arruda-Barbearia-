@@ -1,5 +1,7 @@
 const API="https://kduaktloheptwyzynppf.supabase.co/functions/v1/arruda-estoque-api",KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtkdWFrdGxvaGVwdHd5enlucHBmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ1MDk4MjksImV4cCI6MjExMDA4NTgyOX0.EuqnXZrYcStqC1Q2vc4KdR5E0HooJ1IM85is87ogqxM",STORE="arruda_estoque_session";
 let token=localStorage.getItem(STORE)||"",products=[],purchases=[],sales=[],role="staff",userName="";
+function keepOneSalePanel(){const panels=[...document.querySelectorAll("main section.panel")].filter(panel=>panel.querySelector("h2")?.textContent.trim().toLowerCase()==="registrar venda e baixar estoque");panels.slice(1).forEach(panel=>panel.remove());}
+keepOneSalePanel();
 const $=id=>document.getElementById(id),brl=v=>(Number(v)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"}),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function api(action,data={}){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+(token||KEY)},body:JSON.stringify({action,...data})});const d=await r.json().catch(()=>({error:"Resposta inválida."}));if(!r.ok)throw new Error(d.error||"Falha ao comunicar com o servidor.");return d}
 function toast(s){const t=$("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2800)}
