@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909">
 <title>Arruda Barber | Financeiro Novo</title>
-<link rel="stylesheet" href="./style.css?v=20261218-19">
+<link rel="stylesheet" href="./style.css?v=20261222-22">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1"></script>
-<script defer src="./app.js?v=20261218-21"></script>
+<script defer src="./app.js?v=20261222-22"></script>
 </head>
 <body>
 <div id="pinView" class="auth-shell">
@@ -51,12 +51,14 @@
           <article class="metric"><span>SERVIÇOS REALIZADOS</span><strong id="mCount">0</strong><small>Total no mês</small></article>
           <article class="metric"><span>HORÁRIOS ATENDIDOS</span><strong id="mAttended">0</strong><small>Confirmados e concluídos</small></article>
           <article class="metric"><span>CLIENTES QUE FALTARAM</span><strong id="mNoShow">0</strong><small>Faltas registradas no mês</small></article>
+          <article class="metric"><span>CLIENTES NOVOS</span><strong id="mNewClients">0</strong><small>Primeiro atendimento no mês</small></article>
           <article class="metric"><span>ENTRADAS EXTRAS</span><strong id="mIncome">R$ 0,00</strong><small>Outras entradas</small></article>
           <article class="metric"><span>DESPESAS</span><strong id="mExpense">R$ 0,00</strong><small>Saídas registradas</small></article>
           <article class="metric"><span>TICKET MÉDIO</span><strong id="mTicket">R$ 0,00</strong><small>Faturamento por atendimento</small></article>
           <article class="metric"><span>MÉDIA POR DIA ATIVO</span><strong id="mDailyAverage">R$ 0,00</strong><small>Somente dias com atendimento</small></article>
           <article class="metric"><span>TAXA DE COMPARECIMENTO</span><strong id="mAttendanceRate">—</strong><small>Atendidos em relação às reservas não canceladas</small></article>
         </div>
+        <section class="panel new-clients-panel"><div class="panel-head"><div><p class="eyebrow">CRESCIMENTO DA BARBEARIA</p><h3>Clientes novos por profissional</h3><p class="muted">Contagem de clientes na primeira visita, conforme o mês selecionado.</p></div></div><div id="newClientsByBarber" class="barber-stats"></div></section>
         <div class="two-col">
           <section class="panel"><div class="panel-head"><div><p class="eyebrow">FORMAS DE PAGAMENTO</p><h3>Como os clientes pagaram</h3></div></div><div id="paymentSummary" class="payment-summary"></div></section>
           <section class="panel"><div class="panel-head"><div><p class="eyebrow">ATENDIMENTOS</p><h3>Atendimentos concluídos</h3></div></div><div id="overviewAttended"></div></section>
@@ -128,7 +130,8 @@
         <section class="panel walkin-panel">
           <div class="panel-head"><div><p class="eyebrow">ATENDIMENTO SEM RESERVA</p><h3>Novo atendimento avulso</h3><p class="muted">Cadastre na hora o cliente que chegou sem agendamento. O registro entra diretamente no faturamento do profissional.</p></div><span class="walkin-mark">＋</span></div>
           <form id="walkinForm" class="walkin-form">
-            <label>Nome do cliente<input id="walkinClient" type="text" maxlength="100" placeholder="Nome do cliente" required></label>
+            <label>Nome do cliente<input id="walkinClient" type="text" maxlength="96" placeholder="Nome do cliente" required></label>
+            <label>Tipo de cliente<select id="walkinClientType" required><option value="!N!">Cliente novo</option><option value="!O!" selected>Cliente antigo</option></select></label>
             <label>Serviço realizado<input id="walkinService" type="text" maxlength="120" placeholder="Ex.: Corte degradê" required></label>
             <label>Serviços extras <small>(opcional, separados por vírgula)</small><input id="walkinExtras" type="text" placeholder="Ex.: Barba, sobrancelha"></label>
             <label>Profissional<select id="walkinBarber" required><option>Arruda</option><option>Felipe</option><option>Thalita</option></select></label>
