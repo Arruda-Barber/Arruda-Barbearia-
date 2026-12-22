@@ -49,6 +49,8 @@ function renderAll(){
   $("mAttended").textContent=attended;$("mNoShow").textContent=noShows;
   const newClientRows=sm.filter(x=>x.is_new_client===true);
   $("mNewClients").textContent=newClientRows.length;
+  const selectedYear=month.slice(0,4),newClientsYear=services.filter(x=>x.is_new_client===true&&String(x.service_date||"").slice(0,4)===selectedYear).length;
+  $("mNewClientsNote").textContent="Primeira visita no mês · no ano: "+newClientsYear;
   $("newClientsByBarber").innerHTML=["Arruda","Felipe","Thalita"].map(name=>{
     const count=newClientRows.filter(x=>x.barber===name).length;
     return '<div class="barber-row"><b>'+name+'</b><div class="bar-track"><div class="bar-fill new-client-fill" style="width:'+(count/Math.max(1,...["Arruda","Felipe","Thalita"].map(n=>newClientRows.filter(x=>x.barber===n).length))*100)+'%"></div></div><div class="barber-value">'+count+' '+(count===1?'cliente novo':'clientes novos')+'</div></div>';
