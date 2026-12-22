@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909">
 <title>Arruda Barber | Financeiro Novo</title>
-<link rel="stylesheet" href="./style.css?v=20261222-22">
+<link rel="stylesheet" href="./style.css?v=20261222-23">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1"></script>
-<script defer src="./app.js?v=20261222-22"></script>
+<script defer src="./app.js?v=20261222-23"></script>
 </head>
 <body>
 <div id="pinView" class="auth-shell">
@@ -113,15 +113,6 @@
         <div class="metrics compact"><article class="metric"><span>ENTRADAS EXTRAS</span><strong id="cashIncome">R$ 0,00</strong></article><article class="metric"><span>DESPESAS</span><strong id="cashExpense">R$ 0,00</strong></article><article class="metric"><span>SALDO DE LANÇAMENTOS</span><strong id="cashNet">R$ 0,00</strong></article></div>
         
         <section class="panel"><div class="panel-head"><div><p class="eyebrow">VENDA DE BEBIDAS E PRODUTOS</p><h3>Registrar venda e baixar estoque</h3><p class="muted">A entrada vai para o fluxo de caixa e a quantidade é descontada do estoque.</p></div></div><form id="stockSaleForm" class="movement-form"><label>Produto<select id="stockSaleProduct" required><option value="">Carregando produtos...</option></select></label><label>Quantidade vendida<input id="stockSaleQty" type="number" min="1" step="1" value="1" required></label><label>Pagamento<select id="stockSalePayment"><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select></label><label>Responsável<select id="stockSaleBarber"><option>Barbearia</option><option>Arruda</option><option>Felipe</option><option>Thalita</option></select></label><button class="primary" type="submit">Lançar venda</button></form><p id="stockSalePreview" class="muted">Selecione um produto.</p></section>
-        <section class="panel"><div class="panel-head"><div><p class="eyebrow">NOVO LANÇAMENTO</p><h3>Adicionar movimentação</h3></div></div>
-          <form id="movementForm" class="movement-form">
-            <label>Tipo<select id="movType"><option value="entrada">Entrada</option><option value="saida">Despesa</option></select></label>
-            <label>Descrição<input id="movDescription" maxlength="120" placeholder="Ex.: Venda de produto, aluguel..." required></label>
-            <label>Valor (R$)<input id="movAmount" type="number" min="0.01" step="0.01" placeholder="0,00" required></label>
-            <label>Responsável<select id="movBarber"><option>Arruda</option><option>Felipe</option><option>Thalita</option><option>Barbearia</option></select></label>
-            <button class="primary" type="submit">Salvar lançamento</button>
-          </form>
-        </section>
         <section class="panel"><div class="panel-head"><div><p class="eyebrow">REGISTROS</p><h3>Movimentações do mês</h3></div><label class="inline-filter">Mês<input type="month" id="cashMonth"></label></div><div class="table-wrap"><table><thead><tr><th>DATA</th><th>TIPO</th><th>DESCRIÇÃO</th><th>RESPONSÁVEL</th><th>VALOR</th></tr></thead><tbody id="movementsTable"></tbody></table></div></section>
       </section>
 
