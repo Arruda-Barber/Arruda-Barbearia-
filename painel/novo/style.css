@@ -340,3 +340,59 @@ tbody tr:hover{background:#ffffff06}
 
 /* Identificação de clientes novos */
 .new-client-tag{display:inline-flex;align-items:center;margin-left:7px;padding:3px 7px;border-radius:999px;background:rgba(68,190,120,.16);color:#70d69b;font-size:10px;font-weight:800;letter-spacing:.5px;vertical-align:middle}.new-client-fill{background:linear-gradient(90deg,#2eaa6c,#79d6a0)}.new-clients-panel{margin-bottom:18px}
+
+
+/* Acabamento profissional — interface refinada */
+:root{
+  --bg:#080909;--panel:#121414;--panel2:#191c1b;--line:#292e2b;
+  --text:#f5f3ed;--muted:#9a9e98;--gold:#c8a96e;--green:#79c99a;--red:#e07872;
+}
+body{background:radial-gradient(ellipse at 72% -12%,rgba(200,169,110,.09),transparent 42%),var(--bg);letter-spacing:.05px}
+.sidebar{background:linear-gradient(180deg,#111513,#0c0e0d);border-right-color:#30352f}
+.side-brand{padding-bottom:30px;border-bottom:1px solid #292e2b;margin-bottom:18px}
+.brand-logo{filter:drop-shadow(0 5px 12px #0008)}
+.nav{transition:background .18s ease,color .18s ease,transform .18s ease}
+.nav:hover{transform:translateX(2px)}
+.nav.active{background:linear-gradient(100deg,rgba(200,169,110,.19),rgba(200,169,110,.05));box-shadow:inset 3px 0 var(--gold);color:#fff}
+.topbar{background:rgba(13,16,14,.94);backdrop-filter:blur(14px);border-bottom-color:#30352f}
+.topbar h1,.section-heading h2,.panel-head h3{letter-spacing:.1px}
+.content{max-width:1440px}
+.hero{position:relative;overflow:hidden;border-color:#4a402c;background:linear-gradient(112deg,#211d14 0%,#171a17 54%,#111513 100%);box-shadow:0 16px 40px #0003}
+.hero:after{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#f0d69d,#9b743d);box-shadow:0 0 18px #d0aa68}
+.hero>div:first-child{position:relative;z-index:1}
+.hero-mark{opacity:.22;filter:grayscale(1);transform:scale(1.12);padding-right:12px}
+.metric,.panel{background:linear-gradient(145deg,#171a18,#111413);border-color:#2b312d;box-shadow:0 8px 24px #0002}
+.metric{transition:border-color .2s ease,transform .2s ease}
+.metric:hover{border-color:#74603b;transform:translateY(-2px)}
+.metric span{color:#aaa99f}
+.metric strong{font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.panel{border-radius:13px}
+.panel-head{padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.055)}
+.panel-head h3{font-size:19px}
+input,select{background:#0d100f;border-color:#343b35;border-radius:9px;transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,169,110,.12)}
+.primary{background:linear-gradient(135deg,#ddc38e,#b48d50);box-shadow:0 5px 16px #b48d5028;transition:filter .18s,transform .18s}
+.primary:hover{transform:translateY(-1px)}
+.secondary{border-color:#41483f;background:#1b211d;border-radius:9px}
+table{font-variant-numeric:tabular-nums}
+th{background:#171b18;color:#c1bba9;position:sticky;top:0;z-index:1}
+td{border-bottom-color:#252b27}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(200,169,110,.045)}
+.action{border-color:#806b46;color:#dfc38d;border-radius:7px;transition:background .15s}
+.action:hover{background:rgba(200,169,110,.12)}
+.amount,.period-amount{color:#8bd5a5}
+.chart-panel{background:linear-gradient(145deg,#151917,#101311)}
+.chart-summary{border-top-color:#30372f}
+.toast{backdrop-filter:blur(12px);box-shadow:0 12px 36px #0008}
+.auth-card{background:linear-gradient(145deg,#171a17,#0f1110);border-color:#51432b;box-shadow:0 28px 90px #000b}
+.auth-card h1{letter-spacing:2.5px}
+@media(max-width:700px){
+ .sidebar{background:#101411;border-bottom:1px solid #343b35}
+ .side-brand{border-bottom:0;margin-bottom:10px;padding-bottom:8px}
+ .nav.active{box-shadow:inset 0 -2px var(--gold)}
+ .topbar{background:#0e1210}
+ .hero{padding:21px 23px}
+ .panel{border-radius:11px}
+ .metric:hover{transform:none}
+}
