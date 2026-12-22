@@ -291,7 +291,7 @@ $("walkinForm").addEventListener("submit",async event=>{
   if(extras.length>5||extras.some(x=>x.length>60)){toast("Informe até 5 serviços extras, com no máximo 60 caracteres cada.");return}
   try{
     await api("add-walkin",{clientName:clientType+name,service,extras,barber,serviceDate:date,amount,payment});
-    event.target.reset();$("walkinDate").value=today();$("walkinBarber").value="Arruda";$("walkinPayment").value="Pix";$("walkinClientType").value="!O!";
+    event.target.reset();$("walkinDate").value=today();$("walkinBarber").value="Arruda";$("walkinPayment").value="Pix";$("walkinClientType").value="!N!";
     toast("Atendimento avulso registrado no financeiro.");
     await loadData();
   }catch(error){toast(error.message)}
