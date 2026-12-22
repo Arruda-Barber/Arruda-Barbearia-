@@ -47,6 +47,12 @@ function renderAll(){
   const month=$("monthFilter").value||currentMonth(), sm=byMonth(services,"service_date",month), mm=movements.filter(x=>String(x.created_at||"").slice(0,7)===month);
   const attended=new Set([...sm.map(x=>x.booking_id).filter(Boolean),...bookings.filter(x=>String(x.booking_date||"").slice(0,7)===month&&x.status==="completed").map(x=>x.id)]).size, noShows=bookings.filter(x=>String(x.booking_date||"").slice(0,7)===month&&x.status==="no_show").length;
   $("mAttended").textContent=attended;$("mNoShow").textContent=noShows;
+  const newClientRows=sm.filter(x=>x.is_new_client===true);
+  $("mNewClients").textContent=newClientRows.length;
+  $("newClientsByBarber").innerHTML=["Arruda","Felipe","Thalita"].map(name=>{
+    const count=newClientRows.filter(x=>x.barber===name).length;
+    return '<div class="barber-row"><b>'+name+'</b><div class="bar-track"><div class="bar-fill new-client-fill" style="width:'+(count/Math.max(1,...["Arruda","Felipe","Thalita"].map(n=>newClientRows.filter(x=>x.barber===n).length))*100)+'%"></div></div><div class="barber-value">'+count+' '+(count===1?'cliente novo':'clientes novos')+'</div></div>';
+  }).join("");
   const revenue=sm.reduce((sum,x)=>sum+Number(x.amount),0), income=mm.filter(x=>x.type==="entrada").reduce((sum,x)=>sum+Number(x.amount),0), expense=mm.filter(x=>x.type==="saida").reduce((sum,x)=>sum+Number(x.amount),0);
   $("mRevenue").textContent=brl(revenue);$("mCount").textContent=sm.length;$("mIncome").textContent=brl(income);$("mExpense").textContent=brl(expense);
   const activeDays=new Set(sm.map(x=>String(x.service_date||"").slice(0,10))).size;
@@ -211,10 +217,11 @@ function renderOverviewStatus(month){
   $("overviewNoShow").innerHTML=missed.map(row).join("")||'<p class="muted">Nenhuma falta registrada neste mês.</p>';
 }
 function emptyRow(cols,message){return '<tr><td colspan="'+cols+'" style="text-align:center;color:#888;padding:25px">'+esc(message)+'</td></tr>'}
-function serviceRow(x){return '<tr><td>'+esc(x.service_date)+'</td><td>'+esc(x.client_name)+'</td><td>'+esc(x.service)+'</td><td>'+esc(x.barber)+'</td><td class="amount">'+brl(x.amount)+'</td></tr>'}
+function clientNameCell(x){return esc(x.client_name)+(x.is_new_client?'<span class="new-client-tag">NOVO</span>':'')}
+function serviceRow(x){return '<tr><td>'+esc(x.service_date)+'</td><td>'+clientNameCell(x)+'</td><td>'+esc(x.service)+'</td><td>'+esc(x.barber)+'</td><td class="amount">'+brl(x.amount)+'</td></tr>'}
 function renderServices(){
  const month=$("serviceMonth").value||currentMonth(),barber=$("serviceBarber").value,rows=byMonth(services,"service_date",month).filter(x=>!barber||x.barber===barber);
- $("servicesTable").innerHTML=rows.map(x=>'<tr><td>'+esc(x.service_date)+'</td><td>'+esc(x.client_name)+'</td><td>'+esc(x.service)+'</td><td>'+esc(x.barber)+'</td><td>'+esc(x.payment_method)+'</td><td class="amount">'+brl(x.amount)+'</td><td class="service-actions"><button class="action" data-edit-service="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-service="'+esc(x.id)+'">Excluir</button></td></tr>').join("")||emptyRow(7,"Nenhum serviço encontrado")
+ $("servicesTable").innerHTML=rows.map(x=>'<tr><td>'+esc(x.service_date)+'</td><td>'+clientNameCell(x)+'</td><td>'+esc(x.service)+'</td><td>'+esc(x.barber)+'</td><td>'+esc(x.payment_method)+'</td><td class="amount">'+brl(x.amount)+'</td><td class="service-actions"><button class="action" data-edit-service="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-service="'+esc(x.id)+'">Excluir</button></td></tr>').join("")||emptyRow(7,"Nenhum serviço encontrado")
 }
 function renderStockSaleOptions(){const el=$("stockSaleProduct");if(!el)return;const old=el.value;el.innerHTML='<option value="">Selecione o produto...</option>'+stockProducts.filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' · '+p.stock_quantity+' un. · '+brl(p.sale_price)+'</option>').join("");if(stockProducts.some(p=>p.id===old&&p.active))el.value=old;updateStockSalePreview()}
 function updateStockSalePreview(){const p=stockProducts.find(x=>x.id===$("stockSaleProduct")?.value),qty=Math.max(0,Math.floor(Number($("stockSaleQty")?.value)||0)),el=$("stockSalePreview");if(el)el.textContent=p?"Total: "+brl(qty*Number(p.sale_price))+" · Restante: "+(Number(p.stock_quantity)-qty)+" un.":"Selecione um produto."}
@@ -231,16 +238,17 @@ function renderBookings(){
   const booked=bookings.filter(x=>x.booking_date>=from&&x.status!=="cancelled"&&(!barber||x.barber===barber)).map(x=>{
     const done=x.status==="completed"||services.some(s=>s.booking_id===x.id),missed=x.status==="no_show";
     const label=done?"Atendido":missed?"Faltou":x.status==="pending"?"Pendente":"Confirmado";
-    return {date:x.booking_date,time:String(x.start_time||"").slice(0,5),client:x.client_name,service:x.service,barber:x.barber,status:label,missed,done,id:x.id,walkin:false};
+    const serviceRecord=services.find(s=>s.booking_id===x.id);
+    return {date:x.booking_date,time:String(x.start_time||"").slice(0,5),client:x.client_name,isNewClient:!!serviceRecord?.is_new_client,service:x.service,barber:x.barber,status:label,missed,done,id:x.id,walkin:false};
   });
   const walkins=services.filter(x=>!x.booking_id&&String(x.service_date||"")>=from&&(!barber||x.barber===barber)).map(x=>({
-    date:x.service_date,time:"—",client:x.client_name,service:x.service,barber:x.barber,status:"Avulso",missed:false,done:true,id:x.id,walkin:true
+    date:x.service_date,time:"—",client:x.client_name,isNewClient:!!x.is_new_client,service:x.service,barber:x.barber,status:"Avulso",missed:false,done:true,id:x.id,walkin:true
   }));
   const rows=[...booked,...walkins].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
   const completedBookingIds=new Set(booked.filter(x=>x.done).map(x=>x.id));
   const totalEntries=services.filter(x=>(x.booking_id&&completedBookingIds.has(x.booking_id))||(!x.booking_id&&String(x.service_date||"")>=from&&(!barber||x.barber===barber))).reduce((sum,x)=>sum+(Number(x.amount)||0),0);
   const totalEl=$("bookingsRevenueTotal");if(totalEl)totalEl.textContent=brl(totalEntries);
-  $("bookingsTable").innerHTML=rows.map(x=>'<tr class="'+(x.walkin?"walkin-row":"")+'"><td>'+esc(x.date)+' · '+esc(x.time)+'</td><td>'+esc(x.client)+'</td><td>'+esc(x.service)+'</td><td>'+esc(x.barber)+'</td><td><span class="pill '+(x.missed?"cancelled":x.walkin?"walkin-pill":"")+'">'+x.status+'</span></td><td>'+(x.walkin?'<div class="service-actions"><button class="action" data-edit-walkin="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-walkin="'+esc(x.id)+'">Excluir</button><span class="muted">Atendimento avulso</span></div>':'<div class="service-actions"><button class="action" data-edit-booking="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-booking="'+esc(x.id)+'">Excluir</button>'+(x.done?'<span class="muted">Registrado</span>':x.missed?'<span class="muted">Faltou</span>':'<button class="action" data-complete="'+esc(x.id)+'">Concluir serviço</button>')+'</div>')+'</td></tr>').join("")||emptyRow(6,"Nenhum agendamento ou atendimento encontrado");
+  $("bookingsTable").innerHTML=rows.map(x=>'<tr class="'+(x.walkin?"walkin-row":"")+'"><td>'+esc(x.date)+' · '+esc(x.time)+'</td><td>'+esc(x.client)+(x.isNewClient?'<span class="new-client-tag">NOVO</span>':'')+'</td><td>'+esc(x.service)+'</td><td>'+esc(x.barber)+'</td><td><span class="pill '+(x.missed?"cancelled":x.walkin?"walkin-pill":"")+'">'+x.status+'</span></td><td>'+(x.walkin?'<div class="service-actions"><button class="action" data-edit-walkin="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-walkin="'+esc(x.id)+'">Excluir</button><span class="muted">Atendimento avulso</span></div>':'<div class="service-actions"><button class="action" data-edit-booking="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-booking="'+esc(x.id)+'">Excluir</button>'+(x.done?'<span class="muted">Registrado</span>':x.missed?'<span class="muted">Faltou</span>':'<button class="action" data-complete="'+esc(x.id)+'">Concluir serviço</button>')+'</div>')+'</td></tr>').join("")||emptyRow(6,"Nenhum agendamento ou atendimento encontrado");
 }
 async function completeBooking(id){
   const booking=bookings.find(x=>x.id===id);if(!booking)return;
@@ -275,13 +283,13 @@ $("monthFilter").addEventListener("change",renderAll);$("serviceMonth").addEvent
 $("bookingDate").value=currentMonth()+"-01";$("bookingDate").addEventListener("change",renderBookings);$("bookingBarber").addEventListener("change",renderBookings);
 $("walkinForm").addEventListener("submit",async event=>{
   event.preventDefault();
-  const name=$("walkinClient").value.trim(),service=$("walkinService").value.trim(),barber=$("walkinBarber").value,date=$("walkinDate").value,amount=Number($("walkinAmount").value),payment=$("walkinPayment").value;
+  const name=$("walkinClient").value.trim(),clientType=$("walkinClientType").value,service=$("walkinService").value.trim(),barber=$("walkinBarber").value,date=$("walkinDate").value,amount=Number($("walkinAmount").value),payment=$("walkinPayment").value;
   const extras=$("walkinExtras").value.split(",").map(x=>x.trim()).filter(Boolean);
   if(!name||!service||!date||!Number.isFinite(amount)||amount<=0){toast("Confira nome, serviço, data e valor.");return}
   if(extras.length>5||extras.some(x=>x.length>60)){toast("Informe até 5 serviços extras, com no máximo 60 caracteres cada.");return}
   try{
-    await api("add-walkin",{clientName:name,service,extras,barber,serviceDate:date,amount,payment});
-    event.target.reset();$("walkinDate").value=today();$("walkinBarber").value="Arruda";$("walkinPayment").value="Pix";
+    await api("add-walkin",{clientName:clientType+name,service,extras,barber,serviceDate:date,amount,payment});
+    event.target.reset();$("walkinDate").value=today();$("walkinBarber").value="Arruda";$("walkinPayment").value="Pix";$("walkinClientType").value="!O!";
     toast("Atendimento avulso registrado no financeiro.");
     await loadData();
   }catch(error){toast(error.message)}
