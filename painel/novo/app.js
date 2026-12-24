@@ -283,7 +283,7 @@ document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("
 $("refreshBtn").addEventListener("click",async()=>{try{await loadData();toast("Dados atualizados.")}catch(error){toast(error.message)}});
 ["monthFilter","serviceMonth","cashMonth"].forEach(id=>$(id).value=currentMonth());
 $("monthFilter").addEventListener("change",renderAll);$("serviceMonth").addEventListener("change",renderServices);$("serviceBarber").addEventListener("change",renderServices);$("cashMonth").addEventListener("change",renderMovements);
-$("bookingDate").value=currentMonth()+"-01";$("bookingDateEnd").value=today();$("bookingDate").addEventListener("change",renderBookings);$("bookingDateEnd").addEventListener("change",renderBookings);$("bookingBarber").addEventListener("change",renderBookings);
+$("bookingDate").value=currentMonth()+"-01";$("bookingDateEnd").value=rangeFor(currentMonth()).end;$("bookingDate").addEventListener("change",renderBookings);$("bookingDateEnd").addEventListener("change",renderBookings);$("bookingBarber").addEventListener("change",renderBookings);
 $("walkinForm").addEventListener("submit",async event=>{
   event.preventDefault();
   const name=$("walkinClient").value.trim(),clientType=$("walkinClientType").value,service=$("walkinService").value.trim(),barber=$("walkinBarber").value,date=$("walkinDate").value,amount=Number($("walkinAmount").value),payment=$("walkinPayment").value;
