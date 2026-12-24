@@ -236,21 +236,21 @@ function renderMovements(){renderStockSaleOptions();
  }).join("")||emptyRow(6,"Nenhuma movimentação neste mês");
 }
 function renderBookings(){
-  const from=$("bookingDate").value||today(),barber=$("bookingBarber").value;
-  const booked=bookings.filter(x=>x.booking_date>=from&&x.status!=="cancelled"&&(!barber||x.barber===barber)).map(x=>{
+  const from=$("bookingDate").value||today(),to=$("bookingDateEnd").value||"9999-12-31",barber=$("bookingBarber").value;
+  const booked=bookings.filter(x=>x.booking_date>=from&&x.booking_date<=to&&x.status!=="cancelled"&&(!barber||x.barber===barber)).map(x=>{
     const done=x.status==="completed"||services.some(s=>s.booking_id===x.id),missed=x.status==="no_show";
     const label=done?"Atendido":missed?"Faltou":x.status==="pending"?"Pendente":"Confirmado";
     const serviceRecord=services.find(s=>s.booking_id===x.id);
     return {date:x.booking_date,time:String(x.start_time||"").slice(0,5),client:x.client_name,isNewClient:!!serviceRecord?.is_new_client,service:x.service,barber:x.barber,status:label,missed,done,id:x.id,amount:serviceRecord?Number(serviceRecord.amount)||0:null,walkin:false};
   });
-  const walkins=services.filter(x=>!x.booking_id&&String(x.service_date||"")>=from&&(!barber||x.barber===barber)).map(x=>({
+  const walkins=services.filter(x=>!x.booking_id&&String(x.service_date||"")>=from&&String(x.service_date||"")<=to&&(!barber||x.barber===barber)).map(x=>({
     date:x.service_date,time:"—",client:x.client_name,isNewClient:!!x.is_new_client,service:x.service,barber:x.barber,status:"Avulso",missed:false,done:true,id:x.id,amount:Number(x.amount)||0,walkin:true
   }));
   const rows=[...booked,...walkins].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
   const completedBookingIds=new Set(booked.filter(x=>x.done).map(x=>x.id));
-  const totalEntries=services.filter(x=>(x.booking_id&&completedBookingIds.has(x.booking_id))||(!x.booking_id&&String(x.service_date||"")>=from&&(!barber||x.barber===barber))).reduce((sum,x)=>sum+(Number(x.amount)||0),0);
+  const totalEntries=services.filter(x=>String(x.service_date||"")>=from&&String(x.service_date||"")<=to&&(!barber||x.barber===barber)).reduce((sum,x)=>sum+(Number(x.amount)||0),0);
   const totalEl=$("bookingsRevenueTotal");if(totalEl)totalEl.textContent=brl(totalEntries);
-  const countEl=$("bookingsRevenueCount");if(countEl)countEl.textContent=services.filter(x=>String(x.service_date||"")>=from&&(!barber||x.barber===barber)).length+" atendimentos no período";
+  const countEl=$("bookingsRevenueCount");if(countEl)countEl.textContent=services.filter(x=>String(x.service_date||"")>=from&&String(x.service_date||"")<=to&&(!barber||x.barber===barber)).length+" atendimentos no período";
   $("bookingsTable").innerHTML=rows.map(x=>'<tr class="'+(x.walkin?"walkin-row":"")+'"><td>'+esc(x.date)+' · '+esc(x.time)+'</td><td>'+esc(x.client)+(x.isNewClient?'<span class="new-client-tag">NOVO</span>':'')+'</td><td>'+esc(x.service)+'</td><td>'+esc(x.barber)+'</td><td><span class="pill '+(x.missed?"cancelled":x.walkin?"walkin-pill":"")+'">'+x.status+'</span></td><td class="amount">'+(x.amount===null?"—":brl(x.amount))+'</td><td>'+(x.walkin?'<div class="service-actions"><button class="action" data-edit-walkin="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-walkin="'+esc(x.id)+'">Excluir</button><span class="muted">Atendimento avulso</span></div>':'<div class="service-actions"><button class="action" data-edit-booking="'+esc(x.id)+'">Editar</button><button class="action danger-action" data-delete-booking="'+esc(x.id)+'">Excluir</button>'+(x.done?'<span class="muted">Registrado</span>':x.missed?'<span class="muted">Faltou</span>':'<button class="action" data-complete="'+esc(x.id)+'">Concluir serviço</button>')+'</div>')+'</td></tr>').join("")||emptyRow(7,"Nenhum agendamento ou atendimento encontrado");
 }
 async function completeBooking(id){
@@ -283,7 +283,7 @@ document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("
 $("refreshBtn").addEventListener("click",async()=>{try{await loadData();toast("Dados atualizados.")}catch(error){toast(error.message)}});
 ["monthFilter","serviceMonth","cashMonth"].forEach(id=>$(id).value=currentMonth());
 $("monthFilter").addEventListener("change",renderAll);$("serviceMonth").addEventListener("change",renderServices);$("serviceBarber").addEventListener("change",renderServices);$("cashMonth").addEventListener("change",renderMovements);
-$("bookingDate").value=currentMonth()+"-01";$("bookingDate").addEventListener("change",renderBookings);$("bookingBarber").addEventListener("change",renderBookings);
+$("bookingDate").value=currentMonth()+"-01";$("bookingDateEnd").value=today();$("bookingDate").addEventListener("change",renderBookings);$("bookingDateEnd").addEventListener("change",renderBookings);$("bookingBarber").addEventListener("change",renderBookings);
 $("walkinForm").addEventListener("submit",async event=>{
   event.preventDefault();
   const name=$("walkinClient").value.trim(),clientType=$("walkinClientType").value,service=$("walkinService").value.trim(),barber=$("walkinBarber").value,date=$("walkinDate").value,amount=Number($("walkinAmount").value),payment=$("walkinPayment").value;
